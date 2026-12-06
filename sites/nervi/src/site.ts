@@ -2,8 +2,8 @@ import { family } from "@corporis/ui/family";
 
 export const site = {
   product: "nervi",
-  title: "Nervi — every agent, one glance",
-  description: "Every agent and job, in one strip of colour in your menu bar.",
+  title: "Nervi — a nervous system for your work",
+  description: "Subscribe to signals from agents, jobs, and your own tools across machines, over one open protocol.",
   links: [
     { label: "Surfaces", href: "/#surfaces" },
     { label: "Protocol", href: "/#protocol" },

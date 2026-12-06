@@ -7,6 +7,7 @@ import ReportsFrom from "../sections/ReportsFrom";
 import SixStates from "../sections/SixStates";
 import Surfaces from "../sections/Surfaces";
 import Machines from "../sections/Machines";
+import KeepAwake from "../sections/KeepAwake";
 import Protocol from "../sections/Protocol";
 import Principles from "../sections/Principles";
 import WithCordis from "../sections/WithCordis";
@@ -21,6 +22,7 @@ export default function Home() {
         <SixStates />
         <Surfaces />
         <Machines />
+        <KeepAwake />
         <Protocol />
         <Principles />
         <WithCordis />

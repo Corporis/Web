@@ -1,4 +1,4 @@
-/** 04 · Machines (Figma 27:226): one hub per machine, the Mac subscribed over
+/** 04 · Machines (Figma 27:226): one hub per machine, the local hub subscribed over
  *  SSH. Lines draw in (450ms, 180ms apart), then packets flow home (1s). */
 import type { CSSProperties } from "react";
 import StatusDot, { type Status } from "@corporis/ui/components/StatusDot";
@@ -14,7 +14,7 @@ const remotes: { name: string; detail: string; dots: Status[]; offline?: boolean
   { name: "edge", detail: "last snapshot kept", dots: ["problem"], offline: true },
 ];
 const facts = [
-  { title: "One authority per machine", text: "Hooks report to their own hub." },
+  { title: "One authority per machine", text: "Agents and tools report to their local hub." },
   { title: "A dropped machine stays", text: "Its last snapshot stays, marked offline." },
   { title: "Nothing installed for you", text: "You install nervi-hub. Nervi copies nothing." },
 ];
@@ -26,8 +26,8 @@ export default function Machines() {
       <SectionHead
         eyebrow="Machines"
         status="success"
-        lines={["Your Mac sees", "every machine."]}
-        lede="Each machine runs its own hub. Your Mac subscribes over SSH."
+        lines={["Follow the signals", "across machines."]}
+        lede="Subscribe to the machines you choose over SSH. See their signals in tmux, VS Code, Cordis, or the macOS menu bar."
       />
 
       <div className={s.stage}>
@@ -36,16 +36,16 @@ export default function Machines() {
 
         <figure className={s.diagram} data-reveal="">
           <figcaption className="sr-only">
-            This Mac (studio) runs nervi-hub on 127.0.0.1:17890 and subscribes over SSH to the hubs on gpu-box and ci;
+            The local machine (studio) runs nervi-hub on 127.0.0.1:17890 and subscribes over SSH to the hubs on gpu-box and ci;
             edge is offline and its last snapshot is kept.
           </figcaption>
 
           <div className={s.local} aria-hidden="true">
             <div className={s.node}>
-              <p className={s.name}>This Mac · studio</p>
+              <p className={s.name}>Local hub · studio</p>
               <p className={s.mono}>nervi-hub{" "}127.0.0.1:17890</p>
               <p className={s.dots}><StatusDot status="running" size={7} /><StatusDot status="success" size={7} /><StatusDot status="idle" size={7} /></p>
-              <p className={cx(s.mono, s.surfaces)}>→ menu bar · tmux · VS Code · Cordis</p>
+              <p className={cx(s.mono, s.surfaces)}>→ tmux · VS Code · Cordis · menu bar</p>
             </div>
             <p className={cx(s.mono, s.note)}>ssh LocalForward<br />/v1/stream?localOnly=true</p>
           </div>

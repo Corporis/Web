@@ -53,6 +53,19 @@ With Cordis open, press Reload on the extension so it picks up the hub address.
   The Cordis plugin does not start the hub. Keep `nervi-hub` running.
 </Callout>
 
+## Keep awake on macOS
+
+In Nervi Settings → General → Sleep, turn on **Keep Mac Awake While Agents Work**. Nervi follows reported
+agent activity on this Mac and releases its sleep hold when the work finishes.
+With the lid open, macOS then follows its normal sleep settings. Remote jobs do
+not keep this Mac awake.
+
+To keep working with the lid closed, turn on **Keep Awake with the Lid Closed**
+and approve its helper in macOS System Settings → General → Login Items. When
+the hold ends, a closed Mac goes to sleep if it would normally sleep with the lid
+shut. The display can still sleep while agents run; low battery and heat can end
+the hold early.
+
 ## Ribbon gestures
 
 | Gesture | Action |

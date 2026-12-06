@@ -1,4 +1,4 @@
-/** Hero (Figma 23:508): the promise, two actions and the Mac it describes,
+/** Hero (Figma 23:508): the promise, two actions and a macOS example,
  *  tilted 20° and flattening over the first 600px of scroll. */
 import Display from "@corporis/ui/components/Display";
 import Button from "@corporis/ui/components/Button";
@@ -18,9 +18,9 @@ export default function Hero() {
       </div>
 
       <div className={`${s.copy} container`}>
-        <a className={s.eyebrow} href="#get">Nervi 0.1 for macOS{" · "}Build from source{" "}→</a>
-        <div id="hero-title" className={s.title}><Display as="h1" size="xl" align="center" lines={["Every agent.", "One glance."]} className={s.display} /></div>
-        <p className={s.sub}>Every agent and job, in one strip of colour in your menu bar.</p>
+        <a className={s.eyebrow} href="#get">Nervi 0.1{" · "}Build from source{" "}→</a>
+        <div id="hero-title" className={s.title}><Display as="h1" size="xl" align="center" lines={["A nervous system", "for your work."]} className={s.display} /></div>
+        <p className={s.sub}>Subscribe to signals from agents, builds, and batch jobs. Anything that speaks the open Nervi protocol can report in.</p>
         <div className={s.actions}>
           <Button size="l" href="#get">Get Nervi</Button>
           <Button kind="ghost" size="l" href="/docs/" arrow>Read the docs</Button>
