@@ -1,0 +1,14 @@
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 14px/20px var(--font-sans);
+  letter-spacing: -0.002em;
+  color: var(--text-primary);
+  transition: color var(--dur-hover) ease;
+}
+.img { flex: none; transition: opacity var(--dur-hover) ease; }
+.muted { color: var(--text-tertiary); }
+.muted .img { opacity: 0.55; }
+a.muted:hover { color: var(--text-secondary); }
+a.muted:hover .img { opacity: 0.85; }

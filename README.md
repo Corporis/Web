@@ -5,7 +5,8 @@ and **Cordis** (the native SSH terminal). One design, one codebase; only the
 content differs.
 
 ```
-packages/ui/      shared tokens, type, motion, layouts and components
+packages/ui/      shared tokens, type, motion, layouts, components,
+                  the Rspress theme and the shared site config
 sites/nervi/      Nervi: homepage + /docs/
 sites/cordis/     Cordis: homepage + /docs/ + /sdk/
 ```
@@ -15,13 +16,17 @@ sites/cordis/     Cordis: homepage + /docs/ + /sdk/
 ```bash
 pnpm install
 pnpm dev            # both sites: Nervi on :4321, Cordis on :4322
-pnpm dev:nervi      # one site
-pnpm build          # astro check + static build of both → sites/*/dist
+pnpm dev:nervi      # one site (or dev:cordis)
+pnpm build          # tsc --noEmit + rspress build of both → sites/*/dist
+pnpm check          # type-check both
 ```
 
 The family switcher and footer link across sites. Their URLs come from
 `PUBLIC_NERVI_URL` and `PUBLIC_CORDIS_URL` at build time (defaults: the two dev
 servers), so set both when building for production.
+
+Built with [Rspress](https://rspress.rs) 2 (Rspack): React components with CSS
+Modules, MDX docs, static HTML out, and Rspress's own full-text search.
 
 ## Design
 

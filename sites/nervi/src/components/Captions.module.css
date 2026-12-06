@@ -1,0 +1,6 @@
+.captions { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 40px; }
+.item { display: flex; flex-direction: column; gap: 6px; }
+.title { font: 500 15px/1.2 var(--font-sans); color: var(--text-primary); }
+.text { font: 400 14px/1.5 var(--font-sans); color: var(--text-secondary); }
+@media (max-width: 900px) { .captions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; } }
+@media (max-width: 480px) { .captions { grid-template-columns: minmax(0, 1fr); gap: 20px; } }

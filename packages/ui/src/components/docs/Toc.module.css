@@ -1,0 +1,24 @@
+.toc { display: flex; flex-direction: column; gap: 10px; }
+.title { font: 500 12px/16px var(--font-sans); color: var(--text-tertiary); }
+.list { display: flex; flex-direction: column; gap: 10px; }
+.link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 13px/16px var(--font-sans);
+  color: var(--docs-faint);
+  transition: color var(--dur-hover) ease;
+}
+.link::before {
+  content: "";
+  flex: none;
+  align-self: stretch;
+  width: 2px;
+  min-height: 16px;
+  background: var(--docs-line);
+  transition: background-color var(--dur-hover) ease;
+}
+.sub .link { padding-left: 12px; }
+.link:hover { color: var(--text-primary); }
+.link[aria-current="location"] { font-weight: 500; color: var(--text-primary); }
+.link[aria-current="location"]::before { background: var(--docs-accent); }

@@ -1,4 +1,4 @@
-import type { DocsConfig } from "@corporis/ui/components/docs/config.ts";
+import type { DocsConfig } from "@corporis/ui/docs";
 import { family } from "@corporis/ui/family";
 
 /** The Nervi docs sidebar, in reading order. Each href is a file in

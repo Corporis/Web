@@ -1,0 +1,4 @@
+/* The whole site's global CSS, loaded before any component (Rspress
+   globalStyles): fonts, tokens, type, base and the motion states. */
+@import "./base.css";
+@import "./motion.css";

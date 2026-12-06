@@ -1,0 +1,40 @@
+---
+title: Build & install
+lead: Cordis builds from source. One script installs the Mac app.
+---
+import Callout from "@corporis/ui/components/docs/Callout";
+
+## Requirements
+
+- Rust, pinned in `rust-toolchain.toml` (1.100.0); `rustup` follows it.
+- On a Mac, Xcode, pinned in `.xcode-version` (27.2).
+- On Linux or Windows MSVC, Zig 0.17 on `PATH` to build Ghostty VT.
+
+The first build fetches and verifies the pinned Ghostty release files.
+
+## Run it
+
+```bash
+git clone https://github.com/Corporis/Cordis && cd Cordis
+cargo run -p cordis-desktop          # the GPUI app
+```
+
+## Install on a Mac
+
+```bash
+./scripts/cordis.sh --install
+```
+
+It builds and verifies the app, closes running copies, then replaces and opens `/Applications/Cordis.app`. Upgrades reuse its signing team.
+
+<Callout title="First team-signed install">
+  Provision the bundle IDs and iCloud container with `./scripts/cordis.sh --provision --team <TEAMID>`, then pass `--team <TEAMID>` to `--install`.
+</Callout>
+
+## Check a build
+
+```bash
+cargo test
+cargo tree -p cordis-terminal        # must show no russh
+python3 scripts/install-hooks.py     # the commit gate, once per clone
+```

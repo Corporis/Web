@@ -1,0 +1,81 @@
+---
+title: Sessions & leases
+lead: A session is a shell bound to a screen. Its lease runs everything else on the same machine.
+---
+import Callout from "@corporis/ui/components/docs/Callout";
+
+## Open a session
+
+Both builders return the same `TerminalSession`.
+
+```rust
+use cordis_core::{Credential, Dial, Local};
+use cordis_core::ssh::Endpoint;
+use cordis_core::terminal::ScreenSize;
+
+// This machine: the login shell, no handshake.
+let local = Local::new().open().await?;
+
+// A host: connect, verify, authenticate, open a shell.
+let remote = Dial::new(Endpoint::new("example.org", 22), "scientist")
+    .verifier(verifier)
+    .size(ScreenSize::new(120, 40))
+    .connect(vec![Credential::Password("…".into())])
+    .await?;
+```
+
+<Callout title="Trust is yours to decide">
+  `Dial::new` rejects every host key until you pass a `HostVerifier`. There is no trust-all shortcut.
+</Callout>
+
+- `Credential` is a password, a PEM key (with passphrase, unlocker or certificate), a device key, or a prompter for keyboard-interactive.
+- Credentials are tried in order. A key then a one-time code is one login.
+- `.through(jumps)` reaches the host via jump hosts; `.route(Route::over(transport))` over a proxy or WebSocket.
+
+## Drive it
+
+```rust
+session.send(&Input::key(Key::Enter))?;
+
+while session.changed().await {
+    render(&session.frame());
+}
+```
+
+| Call | Does |
+| --- | --- |
+| `frame()` / `update()` | The whole screen / only rows changed since last time |
+| `send(&input)` / `write(bytes)` | Keys in order / raw bytes |
+| `resize(size)` / `fit(size, cell)` | Resize the screen and the far side together |
+| `title()` / `working_directory()` | What the shell reported |
+| `ending()` | `Exited(status)`, `Closed` or `Lost(cause)` |
+| `share()` | A second window on the same shell |
+| `close().await` | End it and wait for the pump |
+
+## The lease
+
+`session.connection()` returns a `Connection`: a cheap, cloneable lease on whatever can run a second command where the shell runs.
+
+| Arm | A second command is |
+| --- | --- |
+| `Remote` | Another channel on the authenticated session |
+| `Local` | Another process on this computer |
+| `OpenSsh` | Another `ssh` through an existing ControlMaster |
+
+Features are written once against the lease and work over SSH and on `localhost` alike.
+
+```rust
+let lease = session.connection().expect("this session has a lease");
+
+let answer = lease.execute("tmux list-sessions").await?;   // bounded: 1 MiB, 15 s
+let files = lease.files().await?;                           // SFTP beside the shell
+
+let forwards = Forwards::on(lease);
+let port = forwards.forward(8080).await?;                   // ssh -L, on 127.0.0.1
+```
+
+On a local shell a forward binds nothing and reports `already_local`.
+
+## Errors
+
+Failures are typed and worded as sentences, not codes. `Dial` returns a `DialError`; lease calls return `CordisError`: `Unreachable`, `TurnedAway`, `HostRejected`, `AuthenticationFailed` (with what the server still wants), `MoreFactorsNeeded`, `TimedOut`, `Cancelled` and more.

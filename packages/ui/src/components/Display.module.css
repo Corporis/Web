@@ -1,0 +1,3 @@
+.display { color: var(--text-primary); }
+.line { display: block; }
+.center { text-align: center; }

@@ -1,16 +1,22 @@
 # CLAUDE.md
 
-Corporis web: the Nervi and Cordis websites in one pnpm workspace (Astro 7,
-static, no Tailwind — scoped `<style>` with the CSS tokens).
+Corporis web: the Nervi and Cordis websites in one pnpm workspace (Rspress 2
+on Rspack, React + TSX, static HTML, no Tailwind — CSS Modules with the CSS
+tokens). Docs search is Rspress's own.
 
 | Zone | Path |
 |------|------|
 | Tokens, type, base, motion | `packages/ui/src/styles/`, `packages/ui/src/scripts/` |
-| Shared components | `packages/ui/src/components/` (Nav, Footer, Button, ProductMark, StatusDot, Display, NerviPanel, CodeWindow, docs/) |
+| Shared components | `packages/ui/src/components/` (Nav, Footer, Button, ProductMark, StatusDot, Display, NerviPanel, AppShot, CordisWorkspace, CodeWindow, docs/) |
 | Layouts | `packages/ui/src/layouts/` (Base, Docs) |
+| Rspress theme and config | `packages/ui/src/theme/` (Layout, 404), `packages/ui/src/config.ts` (`siteConfig`), `packages/ui/src/shiki.ts` |
 | Product names, repos, cross-site links | `packages/ui/src/family.ts` |
-| Nervi site | `sites/nervi/` (`src/site.ts`, `src/sections/`, `src/pages/`) |
-| Cordis site | `sites/cordis/` |
+| Nervi site | `sites/nervi/` (`rspress.config.ts`, `theme/`, `src/site.ts`, `src/sections/`, `src/content/`) |
+| Cordis site | `sites/cordis/` (same shape; docs and SDK under `src/content/`) |
+
+A site's `src/content/` is the Rspress root: `index.tsx` is the homepage, and
+each docs page is `<section>/<slug>/index.mdx` (trailing-slash URLs). Homepage
+code samples are one-block MDX files in `src/code/`, highlighted at build time.
 
 ## Rules
 
@@ -22,7 +28,9 @@ static, no Tailwind — scoped `<style>` with the CSS tokens).
 3. **Product pictures are the real apps.** Every picture of Nervi or Cordis is
    a PNG the app draws of itself with sample data — `./scripts/nervi.sh
    --snapshot | --snapshot-tmux | --snapshot-vscode` and `./scripts/cordis.sh
-   --snapshot` — copied into `assets/app/`. Never redraw product UI in HTML.
+   --snapshot` — copied into `assets/app/` (shared ones in
+   `packages/ui/src/assets/app/`) and shown with `AppShot`, which adds the
+   window's traffic lights. Never redraw product UI in HTML.
    The one exception is the Nervi ribbon, which moves: `sites/nervi/src/scripts/ribbon.ts`
    is a line-for-line port of the app's `ribbon.rs` (motion "Full"); change
    both together.
@@ -34,6 +42,8 @@ static, no Tailwind — scoped `<style>` with the CSS tokens).
 
 ```bash
 pnpm dev                                   # both sites (:4321 Nervi, :4322 Cordis)
-pnpm build                                 # astro check + build both
+pnpm dev:nervi | pnpm dev:cordis           # one site
+pnpm build                                 # tsc --noEmit + rspress build, both → sites/*/dist
+pnpm check                                 # tsc --noEmit, both
 pnpm --filter @corporis/nervi-site build   # one site
 ```

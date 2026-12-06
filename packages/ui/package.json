@@ -5,18 +5,30 @@
   "type": "module",
   "exports": {
     "./styles/*": "./src/styles/*",
-    "./components/*": "./src/components/*",
-    "./layouts/*": "./src/layouts/*",
-    "./scripts/*": "./src/scripts/*",
+    "./components/*": "./src/components/*.tsx",
+    "./layouts/*": "./src/layouts/*.tsx",
+    "./scripts/*": "./src/scripts/*.ts",
     "./assets/*": "./src/assets/*",
-    "./family": "./src/family.ts"
+    "./docs": "./src/components/docs/config.ts",
+    "./family": "./src/family.ts",
+    "./cx": "./src/cx.ts",
+    "./theme": "./src/theme/index.tsx",
+    "./config": "./src/config.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",
     "@fontsource/geist-mono": "^5.3.1",
-    "@fontsource/jetbrains-mono": "^5.3.1"
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "remark-smartypants": "^3.1.0"
   },
   "peerDependencies": {
-    "astro": "^7.4.14"
+    "@rspress/core": "2.1.6",
+    "react": "^19.3.1"
+  },
+  "devDependencies": {
+    "@rspress/core": "2.1.6",
+    "@types/node": "^26.0.0",
+    "@types/react": "^19.3.3",
+    "react": "^19.3.1"
   }
 }

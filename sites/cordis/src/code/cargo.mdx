@@ -1,0 +1,10 @@
+```toml
+[dependencies]
+cordis-core = { git = "https://github.com/Corporis/Cordis" }
+cordis-view = { git = "https://github.com/Corporis/Cordis" }
+
+# The view is a GPUI view: use the GPUI that Cordis pins.
+gpui = { git = "https://github.com/zed-industries/zed", tag = "v1.31.0" }
+# A session's pump runs on a Tokio runtime.
+tokio = { version = "1", features = ["rt-multi-thread"] }
+```

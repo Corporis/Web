@@ -1,0 +1,31 @@
+.shot { position: relative; overflow: hidden; }
+/* A macOS window's edge: 12-pt corners, a hairline and the float shadow. */
+.frame {
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: calc(12 / var(--w) * 100%) / calc(12 / var(--h) * 100%);
+  box-shadow: 0 40px 120px rgb(0 0 0 / 0.6);
+}
+.img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+.light { position: absolute; inset: 0; }
+:global([data-theme="light"]) .dark { display: none; }
+:global([data-theme="dark"]) .light { display: none; }
+
+/* The window buttons, as macOS draws them, in the snapshot's points. */
+.lights { position: absolute; inset: 0; pointer-events: none; }
+.lights > span {
+  position: absolute;
+  top: calc((var(--ly) - var(--ld) / 2) / var(--h) * 100%);
+  width: calc(var(--ld) / var(--w) * 100%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.18);
+}
+.close { left: calc((var(--lx) - var(--ld) / 2) / var(--w) * 100%); background: #ff5f57; }
+.minimize { left: calc((var(--lx) + var(--lp) - var(--ld) / 2) / var(--w) * 100%); background: #febc2e; }
+.zoom { left: calc((var(--lx) + 2 * var(--lp) - var(--ld) / 2) / var(--w) * 100%); background: #28c840; }

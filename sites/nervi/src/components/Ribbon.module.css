@@ -1,0 +1,7 @@
+.ribbon {
+  --ru: var(--ribbon-u, 1px);
+  display: inline-block;
+  width: calc(120 * var(--ru));
+  height: calc(18 * var(--ru));
+  vertical-align: middle;
+}

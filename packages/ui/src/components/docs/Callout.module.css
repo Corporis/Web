@@ -1,0 +1,14 @@
+.callout {
+  display: flex;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid color-mix(in srgb, var(--docs-accent) 25%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--docs-accent) 6%, transparent);
+}
+.bar { flex: none; width: 3px; border-radius: 2px; background: var(--docs-accent); }
+.text { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 14px; }
+.title { font: 600 14px/17px var(--font-sans); color: var(--text-primary); }
+.body { font: 400 14px/1.65 var(--font-sans); color: var(--docs-body); }
+.body p { margin: 0; }
+.body p + p { margin-top: 8px; }

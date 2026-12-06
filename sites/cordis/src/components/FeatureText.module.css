@@ -1,0 +1,14 @@
+.feature { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+.center { align-items: center; text-align: center; }
+.lede { color: var(--text-secondary); }
+.center .lede { max-width: 640px; }
+.claims { display: flex; flex-direction: column; gap: 12px; padding-top: 8px; color: var(--text-secondary); }
+.claims li { display: flex; gap: 12px; }
+.claims li::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 1px;
+  margin-top: 11px;
+  background: var(--ember);
+}

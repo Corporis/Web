@@ -1,0 +1,105 @@
+@property --intro-tilt { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --intro-y { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  /* The frame ends 45pt above the Mac's bottom edge (Figma 23:508 clips it);
+     the top stays open for the light behind the nav. */
+  clip-path: inset(-600px 0 0 0);
+  display: flow-root;
+  padding-top: 104px;
+}
+.topLight {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: -524px;
+  width: 1400px;
+  height: 700px;
+  translate: -50% 0;
+  background: radial-gradient(closest-side, rgb(143 163 255 / 0.1), transparent);
+  pointer-events: none;
+}
+.lights { position: absolute; inset: 0; z-index: -1; }
+
+.copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.eyebrow {
+  font: 500 13px/16px var(--font-sans);
+  color: var(--text-secondary);
+  white-space: pre;
+  transition: color var(--dur-hover) ease;
+}
+.eyebrow:hover { color: var(--text-primary); }
+.title { margin-top: 22px; }
+.title .display { line-height: 1; }
+.sub {
+  max-width: 760px;
+  margin-top: 24px;
+  font: 400 19px/1.5 var(--font-sans);
+  color: var(--text-secondary);
+}
+.actions { display: flex; gap: 12px; margin-top: 36px; }
+
+.stage {
+  position: relative;
+  margin-top: 84px;
+  perspective: 2200px;
+}
+.tilt { transform-origin: 50% 100%; margin-bottom: -3.75%; }
+:global(html.motion) .tilt {
+  transform: translateY(var(--intro-y)) rotateX(calc(var(--tilt, 20deg) + var(--intro-tilt)));
+  will-change: transform;
+}
+.fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 280px;
+  background: linear-gradient(180deg, rgb(8 9 10 / 0), var(--bg-canvas));
+  pointer-events: none;
+}
+/* What stays of the fade once the Mac is flat: its clipped bottom edge. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 96px;
+  background: linear-gradient(180deg, rgb(8 9 10 / 0), var(--bg-canvas));
+  pointer-events: none;
+}
+/* The fade lifts as the product flattens (Figma 32:207, scroll). */
+:global(html.motion) .fade { opacity: calc(sin(var(--tilt, 20deg)) / sin(20deg)); }
+
+/* Entrance (Figma 32:207). */
+@keyframes rise { from { opacity: 0; transform: translateY(var(--rise, 16px)); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes product {
+  from { --intro-y: 90px; --intro-tilt: 16deg; }
+}
+:global(html.motion) .topLight { animation: fade-in 1400ms var(--ease-reveal) both; }
+:global(html.motion) .hero .glowIn { animation: fade-in 1600ms var(--ease-reveal) 1000ms both; }
+:global(html.motion) .eyebrow { --rise: 12px; animation: rise 700ms var(--ease-reveal) 100ms both; }
+:global(html.motion) .sub { animation: rise 700ms var(--ease-reveal) 700ms both; }
+:global(html.motion) .actions { animation: rise 700ms var(--ease-reveal) 900ms both; }
+:global(html.motion) .tilt {
+  animation:
+    fade-in 800ms var(--ease-reveal) 900ms both,
+    product 1500ms var(--ease-reveal) 900ms both;
+}
+
+@media (max-width: 1100px) {
+  .sub { font-size: 18px; }
+  .stage { margin-top: 64px; }
+}
+/* Narrow screens show the right of the Mac: the ribbon and its panel. */
+@media (max-width: 640px) {
+  .hero { padding-top: 72px; }
+  .sub { font-size: 17px; }
+  .actions { margin-top: 28px; }
+  .stage { margin-top: 48px; }
+  .tilt { margin-bottom: -7%; }
+  .tilt .desktop { width: 187.5%; margin-left: -84.4%; }
+  .fade { height: 200px; }
+}

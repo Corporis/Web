@@ -1,0 +1,98 @@
+---
+title: Ingest API
+lead: One POST to the local hub is the whole integration contract. Protocol v2.
+---
+import Callout from "@corporis/ui/components/docs/Callout";
+
+## Report a job
+
+```bash
+curl -s http://127.0.0.1:17890/v1/snapshot \
+  -H 'content-type: application/json' \
+  -d '{
+    "alias": "build-box",
+    "jobs": [{
+      "id": "ci:1234",
+      "kind": "build",
+      "name": "release build",
+      "lifecycle": "active",
+      "current": { "type": "building", "summary": "Linking nervi-hub" },
+      "producer": { "id": "ci" },
+      "createdAt": "2026-12-06T09:00:00Z",
+      "updatedAt": "2026-12-06T09:04:00Z",
+      "version": 1765011840000
+    }]
+  }'
+# {"applied":1}
+```
+
+Send the same job again with a higher `version` to update it, and `"lifecycle": "ended"` with an `outcome` to finish it.
+
+## Endpoints
+
+| Route | Does |
+| --- | --- |
+| `POST /v1/snapshot` | Full job bodies, and optionally events. Answers `{"applied": n}` |
+| `POST /v1/events` | The same envelope; events patch what they carry |
+| `POST /v1/hook?producer=…` | A host's native hook JSON (`claude`, `codex`, `grok`). Always 200 |
+| `GET /v1/health` | `ok`, `service`, `protocolVersion`, `version`, `release`, `watchers`, `notifying` |
+| `GET /v1/jobs` | Every job as a bare array, each with its timeline |
+| `GET /v1/frame` | One protocol v2 frame |
+| `GET /v1/stream` | Frames as server-sent events |
+| `POST /v1/refresh` | Reap dead local producers now; answers the job array |
+| `POST /v1/clear` | Drop every job, timeline and seen event id |
+| `POST /v1/shutdown` | Stop this hub, as SIGTERM does |
+
+`/v1/machines` and its `discover`, `connect` and `disconnect` routes manage remote machines. There is no route that acts on an agent.
+
+## The envelope
+
+`POST /v1/snapshot` and `POST /v1/events` take one object. Unknown keys are refused with 400.
+
+| Field | |
+| --- | --- |
+| `alias` | The machine's name. Required here or on a job |
+| `machineKind` | The producer's platform; stored, never interpreted |
+| `jobs` | Full job bodies, applied first |
+| `events` | Changes, applied after the jobs |
+
+## Job fields
+
+| Field | |
+| --- | --- |
+| `id` | Required. Stable per unit of work, e.g. `{producer}:{session}` |
+| `createdAt`, `updatedAt` | Required. RFC 3339; stored to whole seconds, UTC |
+| `version` | Required. Millisecond stamp; higher wins, lower is dropped |
+| `kind`, `name` | Free text; `kind` defaults to `session` |
+| `lifecycle` | `created`, `pending`, `active`, `suspended`, `ended` |
+| `current` | `type` (`tool`, `thinking`, `building`, `custom.foo`…), `name`, `summary`, `detail` |
+| `attention` | `level` (`none` → `urgent`), `reason`, `title`, `summary` |
+| `health` | `ok`, `degraded`, `unresponsive`, `unknown` |
+| `outcome` | `success`, `failure`, `cancelled`, `partial`, `unknown` |
+| `progress` | `kind`, a `ratio` in 0…1 only when trustworthy, `label`, `metrics` |
+| `producer` | `id`, `name`, `kind` — who reported it, not the machine |
+| `context` | `project`, `workspace`, `labels` |
+| `location` | `openURL`, `focusHint`, `logPath` — where Open sends you |
+| `extensions` | Open fields: `pid` (reaped when it exits), `role`, `groupId`, … |
+
+Facet values are lenient: an unknown spelling degrades rather than failing the request.
+
+## Events
+
+An event needs `id`, `jobId`, `kind`, `timestamp` and `producerId`, and patches only the facets it carries.
+
+`job.created` · `lifecycle.changed` · `current.changed` · `attention.changed` · `health.changed` · `progress.updated` · `outcome.reported` · `heartbeat` · `job.ended` · `action.completed` · `producer.disconnected` · `snapshot`
+
+- A repeated event `id` changes nothing, so a replayed batch answers `{"applied":0}`.
+- Only `job.created`, or an event with a `name`, opens a job the hub has not seen.
+- `job.ended` ends the job.
+
+## Who may call
+
+<Callout title="Loopback only">
+  The hub listens on `127.0.0.1:17890`. Peers off this machine, a non-loopback `Host`, or a web page from another origin get 403. No response allows cross-origin reads.
+</Callout>
+
+- There is no token: any process of yours on this machine may call.
+- Bodies over 1 MiB get 413. Unknown routes get 404.
+- Old protocols are not shimmed; producers upgrade.

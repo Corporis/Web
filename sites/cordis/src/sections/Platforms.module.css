@@ -1,0 +1,18 @@
+.platforms { padding-bottom: 60px; }
+.top { align-items: start; }
+.row {
+  display: grid;
+  grid-template-columns: 170px 140px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 22px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+.row dd { margin: 0; }
+.name { font: 500 17px/21px var(--font-sans); letter-spacing: -0.01em; color: var(--text-primary); }
+.state { display: flex; align-items: center; gap: 8px; font: 500 14px/17px var(--font-sans); color: var(--text-secondary); }
+.note { color: var(--text-secondary); }
+@media (max-width: 640px) {
+  .row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; padding: 18px 0; }
+  .note { grid-column: 1 / -1; }
+}

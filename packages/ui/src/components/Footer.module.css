@@ -1,0 +1,16 @@
+.footer { border-top: 1px solid var(--border-subtle); padding: 64px 0 48px; background: var(--bg-canvas); }
+.top { display: flex; justify-content: space-between; gap: 48px; flex-wrap: wrap; }
+.brand { display: flex; flex-direction: column; gap: 16px; }
+.marks { display: flex; gap: 20px; }
+.tagline, .bottom { color: var(--text-tertiary); }
+.columns { display: flex; gap: 72px; flex-wrap: wrap; }
+.column { display: flex; flex-direction: column; gap: 10px; }
+.title { color: var(--text-tertiary); }
+.column a { color: var(--text-secondary); transition: color var(--dur-hover) ease; }
+.column a:hover { color: var(--text-primary); }
+.bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 64px; gap: 24px; flex-wrap: wrap; }
+.appearance { display: flex; gap: 12px; white-space: pre; }
+.choice { display: contents; }
+.appearance button { color: var(--text-tertiary); transition: color var(--dur-hover) ease; }
+.appearance button:hover, .appearance button[aria-pressed="true"] { color: var(--text-primary); }
+@media (max-width: 640px) { .columns { gap: 40px; } }

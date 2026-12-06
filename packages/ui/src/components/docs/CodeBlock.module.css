@@ -1,0 +1,38 @@
+.code {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--docs-line);
+  border-radius: 8px;
+  background: var(--docs-code);
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--docs-line);
+  font: 500 12px/16px var(--font-sans);
+  color: var(--docs-faint);
+}
+.label { font-family: var(--font-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.copy {
+  flex: none;
+  font: 500 12px/16px var(--font-sans);
+  color: var(--docs-faint);
+  transition: color var(--dur-hover) ease;
+}
+.copy:hover { color: var(--text-primary); }
+.code pre {
+  margin: 0;
+  padding: 14px 16px 16px;
+  overflow-x: auto;
+  background: transparent !important;
+  font: 400 13px/1.7 var(--font-code);
+  tab-size: 4;
+  font-variant-ligatures: none;
+}
+.code pre code { font: inherit; }
+/* Shiki writes every theme as a variable; docs read GitHub's pair. */
+.code pre span { color: var(--shiki-light); }
+:global([data-theme="dark"]) .code pre span { color: var(--shiki-dark); }

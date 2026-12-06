@@ -1,0 +1,9 @@
+.dot {
+  display: inline-block;
+  flex: none;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: var(--c);
+  transition: background-color var(--dur-state) var(--ease-state);
+}

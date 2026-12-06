@@ -1,0 +1,23 @@
+.wrap {
+  --glow: radial-gradient(closest-side, color-mix(in srgb, var(--light) 38%, transparent), transparent);
+  --glow-inset: 10% -7.5% -5%;
+  --glow-blur: 50px;
+  width: 100%;
+  container-type: inline-size;
+}
+.glass {
+  --u: calc(100cqw / 700);
+  padding: calc(19 * var(--u)) 0 calc(21 * var(--u));
+  overflow: hidden;
+  background: var(--glass-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-glass);
+}
+/* The window: the snapshot at its own aspect, the full width of the frame. */
+.pane {
+  margin: 0 -1px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-window);
+  user-select: none;
+}

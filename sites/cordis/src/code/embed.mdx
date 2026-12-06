@@ -1,0 +1,17 @@
+```rust
+use std::sync::Arc;
+
+use cordis_core::{Local, TerminalSession};
+use cordis_view::{ChildSurface, TerminalEvent, TerminalStyle, TerminalView};
+
+// A shell on this machine — SSH is the same session type.
+let session = Arc::new(runtime.block_on(Local::new().open())?);
+
+let surface = ChildSurface::attach(window)?;
+let terminal = cx.new(|cx| {
+    TerminalView::new(session, surface, TerminalStyle::default(), cx)
+});
+
+// The program owns its window, keys and clipboard;
+// the view reports what happened as TerminalEvent.
+```

@@ -1,0 +1,7 @@
+.light {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, var(--c), transparent);
+  filter: blur(var(--b));
+}

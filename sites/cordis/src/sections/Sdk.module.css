@@ -1,0 +1,30 @@
+.sdk { padding-block: 120px; }
+.top { align-items: start; }
+.words { display: flex; flex-direction: column; gap: 20px; }
+.eyebrow { color: var(--text-secondary); letter-spacing: 0.04em; white-space: pre; }
+.title { font-size: 44px; line-height: 48px; color: var(--text-primary); }
+.lede { color: var(--text-secondary); }
+.crates { padding-top: 8px; font-size: 13px; line-height: 16px; }
+.crate {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border-default);
+}
+.crate dt { flex: none; width: 130px; font: 500 13px/16px var(--font-mono); color: var(--text-primary); }
+.crate dd { margin: 0; font: 400 13px/16px var(--font-sans); color: var(--text-secondary); }
+.built { font-weight: 400; color: var(--text-tertiary); }
+.more {
+  display: inline-flex;
+  gap: 8px;
+  align-self: flex-start;
+  font: 500 15px/18px var(--font-sans);
+  color: var(--text-primary);
+}
+.more span { transition: transform var(--dur-hover) ease; }
+.more:hover span { transform: translateX(2px); }
+@media (max-width: 640px) {
+  .sdk { padding-block: var(--chapter); }
+  .title { font-size: 34px; line-height: 38px; }
+}

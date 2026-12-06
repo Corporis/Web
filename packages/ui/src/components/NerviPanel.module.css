@@ -1,0 +1,13 @@
+.panel {
+  width: calc(340 * var(--panel-u, 1.5px));
+  max-width: 100%;
+  border-radius: calc(10 * var(--panel-u, 1.5px));
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-float);
+  background: #1e1e1e;
+}
+.img { display: block; width: 100%; height: auto; }
+.light { display: none; }
+:global([data-theme="light"]) .light { display: block; }
+:global([data-theme="light"]) .dark { display: none; }

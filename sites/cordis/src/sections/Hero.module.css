@@ -1,0 +1,105 @@
+/* Positions are the 1440 frame's, measured from under the 64pt nav. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 1118px;
+}
+.lights { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.lights span { position: absolute; left: 50%; border-radius: 50%; }
+.topLight {
+  top: -524px;
+  width: 1400px;
+  height: 700px;
+  margin-left: -700px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ember-peach) 9%, transparent), transparent);
+}
+.light { top: 478px; height: 320px; filter: blur(30px); }
+.red { width: 420px; margin-left: -510px; background: radial-gradient(closest-side, color-mix(in srgb, var(--ember-red) 10%, transparent), transparent); }
+.ember { width: 640px; margin-left: -400px; background: radial-gradient(closest-side, color-mix(in srgb, var(--ember) 24%, transparent), transparent); }
+.amber { width: 520px; margin-left: 20px; background: radial-gradient(closest-side, color-mix(in srgb, var(--ember-amber) 12%, transparent), transparent); }
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 104px;
+  text-align: center;
+}
+.eyebrow {
+  display: inline-flex;
+  gap: 8px;
+  color: var(--text-secondary);
+  white-space: pre;
+  transition: color var(--dur-hover) ease;
+}
+.eyebrow:hover { color: var(--text-primary); }
+.headline { margin-top: 22px; line-height: 84px; }
+.subhead { margin-top: 24px; max-width: 760px; color: var(--text-secondary); }
+.actions { display: flex; gap: 12px; margin-top: 36px; }
+
+.stage {
+  position: absolute;
+  top: 503px;
+  left: 0;
+  right: 0;
+  height: 700px;
+}
+/* The stage's 2200px perspective, seen from its centre (720, 350). */
+.rise {
+  width: min(var(--content), 100% - 2 * var(--margin));
+  margin: 20px auto 0;
+  perspective: 2200px;
+  perspective-origin: 50% 330px;
+}
+.tilt {
+  transform-origin: 50% 100%;
+  transform: rotateX(calc(var(--tilt, 0deg) + var(--tilt-intro)));
+}
+.fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 280px;
+  background: linear-gradient(180deg, transparent, var(--bg-canvas));
+  pointer-events: none;
+}
+
+/* Intro (Figma 05 · Motion, 32:493): light, copy, then the window rises
+   from 36° to the resting 20°. Scroll then takes it to 0° (data-tilt). */
+@property --tilt-intro { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+:global(html.motion) .hero .tilt { --tilt: 20deg; }
+:global(html.motion) .topLight { animation: hero-fade 1400ms var(--ease-reveal) both; }
+:global(html.motion) .light { animation: hero-fade 1600ms var(--ease-reveal) 1000ms both; }
+:global(html.motion) .eyebrow { animation: hero-rise-12 700ms var(--ease-reveal) 100ms both; }
+:global(html.motion) .subhead { animation: hero-rise 700ms var(--ease-reveal) 700ms both; }
+:global(html.motion) .actions { animation: hero-rise 700ms var(--ease-reveal) 900ms both; }
+:global(html.motion) .rise {
+  animation:
+    hero-window 1500ms var(--ease-reveal) 900ms both,
+    hero-fade 800ms var(--ease-reveal) 900ms both;
+}
+:global(html.motion) .tilt { animation: hero-tilt 1500ms var(--ease-reveal) 900ms both; }
+@keyframes hero-fade { from { opacity: 0; } }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes hero-rise-12 { from { opacity: 0; transform: translateY(12px); } }
+@keyframes hero-window { from { transform: translateY(90px); } }
+@keyframes hero-tilt { from { --tilt-intro: 16deg; } to { --tilt-intro: 0deg; } }
+
+@media (max-width: 1100px) {
+  .headline { line-height: 68px; }
+  .hero { height: auto; padding-bottom: 0; }
+  .stage { position: relative; top: auto; height: auto; margin-top: 64px; padding-bottom: 40px; }
+  .light { top: 420px; }
+}
+@media (max-width: 640px) {
+  .copy { padding-top: 64px; }
+  .headline { line-height: 44px; }
+  .subhead { margin-top: 20px; }
+  .actions { margin-top: 28px; }
+  .stage { margin-top: 48px; }
+  /* Keep the window legible: crop it rather than shrink it past 620pt. */
+  .rise { width: 620px; margin-left: var(--margin); }
+  .fade { height: 160px; }
+}

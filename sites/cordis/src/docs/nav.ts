@@ -1,4 +1,4 @@
-import type { DocsConfig } from "@corporis/ui/components/docs/config.ts";
+import type { DocsConfig } from "@corporis/ui/docs";
 import { family } from "@corporis/ui/family";
 
 const changelog = `${family.cordis.repo}/commits`;

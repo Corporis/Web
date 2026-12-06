@@ -1,0 +1,45 @@
+---
+title: Machines & remotes
+lead: Jobs on other machines reach your menu bar over your own SSH, one tunnel per host.
+---
+import Callout from "@corporis/ui/components/docs/Callout";
+
+## One authority per machine
+
+Hooks always POST to the hub on their own machine. Your local hub alone holds the SSH configuration and the tunnels, and replicates each remote hub's own jobs — never jobs it relayed.
+
+## Add a host
+
+- The hub reads `Host` entries from `~/.ssh/config`, following `Include`; wildcard patterns are skipped.
+- Each host starts off. Turn it on in Settings → Machines, under SSH Hosts.
+- **Read ~/.ssh/config Again** picks up new entries.
+
+Nervi never edits `~/.ssh/config` and keeps no credentials.
+
+## What a connection does
+
+```bash
+ssh -o BatchMode=yes <host> nervi-hub ensure       # start the remote hub
+ssh -N -L 127.0.0.1:<port>:127.0.0.1:17890 <host>  # forward to it
+```
+
+The local hub then reads `/v1/stream?localOnly=true` through the forward, on a free local port.
+
+- The remote machine needs a matching `nervi-hub` on its `PATH`.
+- SSH must log in without a prompt. If the host asks for a one-time code, run `ssh <host>` in a terminal first.
+- A failed attempt retries after 1 s, doubling to 30 s. A link that held retries from 1 s.
+- 40 s without data drops the tunnel and reconnects.
+
+## When a machine drops
+
+Its last snapshot stays, marked offline. Only the remote hub reaps its own jobs, and Clear removes local jobs only.
+
+<Callout title="What is kept on disk">
+  `~/.nervi/machine-id` and `~/.nervi/machines.json` — this machine's identity and the hosts it reaches. Jobs never are.
+</Callout>
+
+## Verify
+
+```bash
+./scripts/nervi.sh --verify-remote   # fake ssh; needs :17890 free
+```

@@ -1,0 +1,78 @@
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 360px;
+  max-width: 100%;
+  height: 36px;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--docs-line);
+  border-radius: 6px;
+  background: var(--docs-field);
+  color: var(--text-tertiary);
+  text-align: left;
+  transition: border-color var(--dur-hover) ease;
+}
+.field:hover { border-color: var(--border-strong); }
+.placeholder { flex: 1; min-width: 0; font: 400 13px/16px var(--font-sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kbd {
+  flex: none;
+  padding: 2px 6px;
+  border: 1px solid var(--border-default);
+  border-radius: 4px;
+  background: var(--bg-canvas);
+  font: 400 11px/14px var(--font-mono);
+  color: var(--docs-faint);
+}
+
+.search {
+  width: min(640px, calc(100vw - 32px));
+  max-height: min(560px, calc(100vh - 160px));
+  margin: 12vh auto auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+}
+.search[open] { display: flex; flex-direction: column; }
+.search::backdrop { background: rgb(0 0 0 / 0.28); }
+.bar { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--docs-line); }
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: 400 15px/24px var(--font-sans);
+  color: var(--text-primary);
+}
+.input::-webkit-search-cancel-button { display: none; }
+.input::placeholder { color: var(--text-tertiary); }
+.esc { cursor: pointer; }
+.results { overflow-y: auto; padding: 6px; }
+.results:empty { display: none; }
+.results a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+.results a[aria-selected="true"], .results a:hover { background: var(--docs-hover); }
+.hitTitle { font: 500 14px/20px var(--font-sans); color: var(--text-primary); }
+.hitDetail {
+  font: 400 13px/20px var(--font-sans);
+  color: var(--docs-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.results mark {
+  background: color-mix(in srgb, var(--docs-accent) 18%, transparent);
+  color: var(--text-primary);
+  border-radius: 2px;
+}
+.note { padding: 14px 16px; font: 400 13px/20px var(--font-sans); color: var(--text-tertiary); }
+@media (max-width: 560px) { .shortcut { display: none; } }
