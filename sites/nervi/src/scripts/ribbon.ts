@@ -211,13 +211,15 @@ export class Ribbon {
   }
 }
 
-/** Sample summaries the live ribbon steps through (Figma 33:288). */
-export const SCENES: StatusClass[][] = [
-  ["attention", "running", "running", "running", "monitor", "success", "success"],
-  ["problem", "attention", "running", "running", "monitor", "success"],
-  ["problem", "running", "running", "monitor", "success", "success", "success", "success"],
-  ["running", "running", "monitor", "success", "success"],
+/** Sample jobs: the panel rows and ribbon bands represent the same ordered jobs. */
+type DemoJob = [label: string, status: StatusClass];
+export const DEMO_SCENES: DemoJob[][] = [
+  [["Deploy edge", "attention"], ["Build web", "running"], ["Index docs", "running"], ["Run tests", "running"], ["Watch staging", "monitor"], ["Check types", "success"], ["Lint changes", "success"]],
+  [["Build web", "problem"], ["Deploy edge", "attention"], ["Index docs", "running"], ["Run tests", "running"], ["Watch staging", "monitor"], ["Check types", "success"]],
+  [["Build web", "problem"], ["Index docs", "running"], ["Run tests", "running"], ["Watch staging", "monitor"], ["Deploy edge", "success"], ["Check types", "success"], ["Lint changes", "success"], ["Generate reports", "success"]],
+  [["Index docs", "running"], ["Run tests", "running"], ["Watch staging", "monitor"], ["Build web", "success"], ["Deploy edge", "success"]],
 ];
+const SCENES = DEMO_SCENES.map((jobs) => jobs.map(([, status]) => status));
 
 /** Wire every `canvas[data-ribbon]` on the page. */
 export function mountRibbons(): void {
@@ -230,6 +232,8 @@ export function mountRibbons(): void {
     if (!ctx) continue;
     const ribbon = new Ribbon(!reduced);
     const scenes: StatusClass[][] = canvas.dataset.jobs ? [JSON.parse(canvas.dataset.jobs)] : SCENES;
+    const panels = canvas.closest("[data-desktop-demo]")
+      ?.querySelectorAll<HTMLElement>("[data-demo-scene]");
     let scene = 0;
     ribbon.set(scenes[0]);
     const center = canvas.dataset.align === "center";
@@ -242,6 +246,7 @@ export function mountRibbons(): void {
         if (canvas.dataset.live !== undefined && scenes.length > 1 && t >= next) {
           scene = (scene + 1) % scenes.length;
           ribbon.set(scenes[scene], t / 1000);
+          panels?.forEach((panel, index) => { panel.hidden = index !== scene; });
           next = t + 2600;
         }
         ribbon.draw(ctx, scale, t / 1000, center);

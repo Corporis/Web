@@ -21,3 +21,4 @@
   .reports { padding-bottom: 72px; }
   .names { gap: 12px 32px; font-size: 18px; }
 }
+.integration a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

@@ -94,3 +94,56 @@
 :global(html.motion) .intro .panelWrap {
   animation: drop 400ms var(--ease-reveal) 1500ms both;
 }
+
+.panel {
+  width: calc(340 * var(--panel-u));
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: calc(10 * var(--panel-u));
+  background: var(--bg-raised);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-float);
+}
+.panelTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: calc(10 * var(--panel-u)) calc(12 * var(--panel-u));
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: calc(13 * var(--panel-u));
+  font-weight: 600;
+}
+.panelTitle span, .jobState {
+  color: var(--text-secondary);
+  font-size: calc(10 * var(--panel-u));
+  font-weight: 400;
+}
+.jobs {
+  list-style: none;
+  min-height: calc(152 * var(--panel-u));
+  padding: calc(3 * var(--panel-u)) calc(12 * var(--panel-u));
+  margin: 0;
+}
+.job {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--panel-u));
+  height: calc(18 * var(--panel-u));
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: calc(11 * var(--panel-u));
+  white-space: nowrap;
+}
+.job:last-child { border-bottom: 0; }
+.jobLabel { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.dot {
+  flex: none;
+  width: calc(5 * var(--panel-u));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--status-idle);
+}
+.job[data-demo-status="problem"] .dot { background: var(--status-problem); }
+.job[data-demo-status="attention"] .dot { background: var(--status-attention); }
+.job[data-demo-status="running"] .dot { background: var(--status-running); }
+.job[data-demo-status="monitor"] .dot { background: var(--status-monitor); }
+.job[data-demo-status="success"] .dot { background: var(--status-success); }
