@@ -1,0 +1,29 @@
+---
+import Base from "@corporis/ui/layouts/Base.astro";
+import { site } from "../site";
+import "../styles/cordis.css";
+import Hero from "../sections/Hero.astro";
+import Reaches from "../sections/Reaches.astro";
+import Tmux from "../sections/Tmux.astro";
+import Connection from "../sections/Connection.astro";
+import Files from "../sections/Files.astro";
+import Mac from "../sections/Mac.astro";
+import Sdk from "../sections/Sdk.astro";
+import Platforms from "../sections/Platforms.astro";
+import Family from "../sections/Family.astro";
+import Get from "../sections/Get.astro";
+---
+<Base product={site.product} title={site.title} description={site.description} links={[...site.links]} primary={site.primary}>
+  <main>
+    <Hero />
+    <Reaches />
+    <Tmux />
+    <Connection />
+    <Files />
+    <Mac />
+    <Sdk />
+    <Platforms />
+    <Family />
+    <Get />
+  </main>
+</Base>

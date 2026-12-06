@@ -1,0 +1,25 @@
+---
+title: Splits
+lead: A tab holds a tree of terminals, each with its own session, history and plugins.
+---
+
+## Split
+
+| Command | Default |
+| --- | --- |
+| Split Right | ⌘\ |
+| Split Down | ⇧⌘\ |
+| Split Left, Split Up | Unbound; assign in Key Bindings |
+| Join All Splits | Back to one pane |
+
+They are in the Terminal menu, the command palette and the tab's menu. Right-clicking a background tab splits that tab's focused terminal.
+
+## How splits behave
+
+- A new pane opens a fresh shell on the focused pane's host; it does not clone a running program.
+- The new shell takes focus. Every pane can split again.
+- Closing a pane folds its branch and leaves its neighbours.
+- Host switching, Files, plugin commands and connection status follow the focused pane.
+- Closing a tab checks every pane and asks once about running work.
+
+Layouts are saved and restored with the workspace, and contain no passwords.

@@ -1,0 +1,96 @@
+---
+/** 01 · Six states (Figma 25:235): the six statuses beside the panel that shows them. */
+import StatusDot, { type Status } from "@corporis/ui/components/StatusDot.astro";
+import NerviPanel from "@corporis/ui/components/NerviPanel.astro";
+import SectionHead from "../components/SectionHead.astro";
+import Light from "../components/Light.astro";
+
+const states: { status: Status; name: string; text: string; on?: boolean }[] = [
+  { status: "problem", name: "Problem", text: "Failed, or cannot continue" },
+  { status: "attention", name: "Needs you", text: "Approval or input, or stuck", on: true },
+  { status: "running", name: "Running", text: "In flight" },
+  { status: "monitor", name: "Monitor", text: "Watching a background stream" },
+  { status: "success", name: "Completed", text: "Finished this turn" },
+  { status: "idle", name: "Ready / idle", text: "Ready, quiet" },
+];
+---
+<section class="chapter container" id="states" aria-label="Six states">
+  <div class="split">
+    <div class="words">
+      <SectionHead
+        align="start"
+        eyebrow="Status"
+        status="attention"
+        lines={["Six states.", "Nothing else to read."]}
+        lede="Each job is in one of six states. The colour tells you whether to look."
+      />
+      <ul class="states" data-reveal>
+        {states.map((s) => (
+          <li class:list={["state", { on: s.on }]} style={`--c: var(--status-${s.status})`}>
+            <StatusDot status={s.status} />
+            <span class="name">{s.name}</span>
+            <span class="text">{s.text}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="visual" data-reveal>
+      <Light x="-7.5%" y="10%" w="115%" h="95%" color="var(--light-amber)" strength={0.38} />
+      <div class="glass">
+        <NerviPanel />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .split { display: grid; grid-template-columns: 440px minmax(0, 680px); gap: 80px; align-items: center; }
+  .words { display: flex; flex-direction: column; gap: 20px; }
+  /* Breaks as the design does: "Nothing else / to read." */
+  .words :global(.display) { max-width: 340px; }
+
+  .states { display: flex; flex-direction: column; gap: 2px; padding-top: 16px; }
+  .state {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 13px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition: background-color var(--dur-hover) ease, border-color var(--dur-hover) ease;
+  }
+  .state :global(.dot) { transition: box-shadow var(--dur-hover) ease; }
+  .name { flex: none; width: 110px; font: 500 15px/18px var(--font-sans); color: #b4b8bf; }
+  .text { flex: 1; font: 400 14px/18px var(--font-sans); color: var(--text-tertiary); }
+  .name, .text { transition: color var(--dur-hover) ease; }
+  /* The lit row: "Needs you" by default, or the one under the pointer. */
+  .state.on, .state:hover { background: rgb(255 255 255 / 0.04); border-color: rgb(255 255 255 / 0.06); }
+  .state.on :global(.dot), .state:hover :global(.dot) { box-shadow: 0 0 10px color-mix(in srgb, var(--c) 90%, transparent); }
+  .state.on .name, .state:hover .name { color: var(--text-primary); }
+  .state.on .text, .state:hover .text { color: #b4b8bf; }
+  .states:hover .state.on:not(:hover) { background: none; border-color: transparent; }
+  .states:hover .state.on:not(:hover) :global(.dot) { box-shadow: none; }
+  .states:hover .state.on:not(:hover) .name { color: #b4b8bf; }
+  .states:hover .state.on:not(:hover) .text { color: var(--text-tertiary); }
+
+  .visual { position: relative; isolation: isolate; padding: 30px 20px; container-type: inline-size; }
+  .glass {
+    --panel-u: min(1.68px, calc((100cqw - 40px - 32px) / 340));
+    display: grid;
+    place-items: center;
+    aspect-ratio: 640 / 560;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-line);
+    border-radius: var(--radius-glass);
+  }
+
+  @media (max-width: 1100px) {
+    .split { grid-template-columns: minmax(0, 1fr); gap: 56px; max-width: 680px; margin-inline: auto; }
+    .words :global(.display) { max-width: none; }
+  }
+  @media (max-width: 640px) {
+    .visual { padding: 16px 0; }
+    .glass { --panel-u: min(1.68px, calc((100cqw - 24px) / 340)); aspect-ratio: auto; padding: 40px 0; }
+  }
+</style>

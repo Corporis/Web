@@ -1,0 +1,36 @@
+---
+title: Key bindings
+lead: Every workspace and plugin command, with two shortcuts each, searchable and synced.
+---
+
+## Change a shortcut
+
+**Settings → Key Bindings** lists every command, bound or not. Search by command, group or shortcut — `ctrl`, `option` and `cmd` work too.
+
+- Each command has a Primary and a Secondary shortcut; either runs it.
+- Click a slot and press ⌃, ⌥, ⇧ and ⌘ with a key, or a function key. Esc cancels.
+- Clear a slot with its ×, or reset a row to its defaults.
+- Duplicates are refused across both slots and every command.
+
+Changes apply at once. With an iCloud-enabled signed build, they sync through your iCloud account.
+
+## Defaults worth knowing
+
+| Shortcut | Command |
+| --- | --- |
+| ⌘N, ⌘T | New Terminal |
+| ⇧⌘T | Restore Tab — the last 20 closed this run |
+| ⌘R | Rename Terminal |
+| ⌘1 – ⌘9 | Tab N of the current host |
+| ⌃⌘1 – ⌃⌘9 | Host N in the Host menu |
+| ⌥1 – ⌥4 | tmux session N |
+| ⇧⌘O | Command menu |
+| ⌘P | Quick switch |
+
+## What reaches the shell
+
+Assigned shortcuts win over terminal input in the workspace. Unbound Control and Alt keys — Ctrl+N/T, Alt+B/F/D and the rest — go to the shell or editor unchanged.
+
+## Text fields and lists
+
+Text fields add Unix-style aliases: Ctrl+A/E, Ctrl+B/F, Alt+B/F, Ctrl+K/U, Ctrl+W, Ctrl+Y. Lists and pickers take Ctrl+P/N as Up/Down, and ⌘1 – ⌘9 pick their first nine items. These are single-key aliases, not a full Emacs mode.

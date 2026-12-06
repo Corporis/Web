@@ -1,0 +1,63 @@
+---
+/** 04 · At home on a Mac (Figma 29:280): eight native touches in two rows. */
+import FeatureText from "../components/FeatureText.astro";
+
+const rows = [
+  [
+    { title: "Host library in iCloud", detail: "Hosts and keys on every Mac you own." },
+    { title: "Keys in the Secure Enclave", detail: "Never leaves the Mac. Touch ID signs." },
+    { title: "~/.ssh/config, read only", detail: "Read, never written." },
+    { title: "Hosts in Finder", detail: "Every host in Finder’s sidebar." },
+  ],
+  [
+    { title: "Quick terminal", detail: "Drops over any app." },
+    { title: "Shortcuts", detail: "Run, upload, download." },
+    { title: "Password managers", detail: "Import from your password manager." },
+    { title: "Zen", detail: "Hide all chrome." },
+  ],
+];
+---
+<section class="chapter" aria-label="macOS">
+  <div class="container">
+    <FeatureText
+      align="center"
+      eyebrow="macOS"
+      dot="var(--text-primary)"
+      lines={["Native where", "it counts."]}
+      lede="Drawn on the GPU. Keychain, iCloud and Finder stay the Mac’s own."
+    />
+    <div class="grid">
+      {rows.map((row, r) => (
+        <ul class="row" data-reveal style={`--reveal-delay: ${r * 100}ms`}>
+          {row.map((cell) => (
+            <li>
+              <h3 class="t-body-m title">{cell.title}</h3>
+              <p class="t-body-s detail">{cell.detail}</p>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { margin-top: 60px; border-bottom: 1px solid var(--border-subtle); }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 48px;
+    padding: 28px 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+  li { display: flex; flex-direction: column; gap: 8px; }
+  .title { font-weight: 500; color: var(--text-primary); }
+  .detail { color: var(--text-secondary); }
+  @media (max-width: 1100px) {
+    .row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; }
+  }
+  @media (max-width: 640px) {
+    .grid { margin-top: 40px; }
+    .row { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 24px 0; }
+  }
+</style>

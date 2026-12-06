@@ -1,0 +1,29 @@
+---
+/** Section eyebrow: a softly glowing dot and a short label ("• Surfaces").
+ *  The dot is a status hue (`status`) or any CSS colour (`color`). */
+import type { Status } from "./StatusDot.astro";
+interface Props { status?: Status; color?: string; }
+const { status, color } = Astro.props;
+const c = status ? `var(--status-${status})` : color;
+---
+<p class="eyebrow">
+  {c && <span class="dot" style={`--c: ${c}`} aria-hidden="true"></span>}
+  <span><slot /></span>
+</p>
+
+<style>
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 500 13px/16px var(--font-sans);
+    color: var(--text-secondary);
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--c) 80%, transparent);
+  }
+</style>

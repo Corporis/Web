@@ -1,0 +1,13 @@
+{
+  "name": "corporis-web",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.28.5",
+  "scripts": {
+    "dev:nervi": "pnpm --filter @corporis/nervi-site dev",
+    "dev:cordis": "pnpm --filter @corporis/cordis-site dev",
+    "dev": "pnpm --parallel --filter './sites/*' dev",
+    "build": "pnpm --filter './sites/*' build",
+    "check": "pnpm --filter './sites/*' check"
+  }
+}

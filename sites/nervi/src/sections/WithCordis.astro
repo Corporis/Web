@@ -1,0 +1,61 @@
+---
+/** 07 · With Cordis (Figma 27:367): the family card, into the Cordis site. */
+import CordisWindow from "@corporis/ui/components/CordisWindow.astro";
+import SectionHead from "../components/SectionHead.astro";
+import Light from "../components/Light.astro";
+import { href } from "@corporis/ui/family";
+---
+<section class="family container" aria-label="With Cordis">
+  <div class="card" data-reveal>
+    <Light x="51.6%" y="18%" w="58.3%" h="95.5%" color="var(--cordis-ember)" strength={0.22} blur={50} />
+    <div class="words">
+      <SectionHead
+        align="start"
+        eyebrow="Family"
+        color="var(--cordis-ember)"
+        lines={["Nervi, inside", "your terminal."]}
+        lede="The SSH terminal from the same hands. Your jobs sit beside your sessions."
+      />
+      <a class="more" href={href("cordis")}>Meet Cordis<span aria-hidden="true">&ensp;→</span></a>
+    </div>
+    <div class="picture"><CordisWindow /></div>
+  </div>
+</section>
+
+<style>
+  .family { padding-top: 40px; padding-bottom: 140px; }
+  .card {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 440px 1fr;
+    gap: 96px;
+    align-items: start;
+    min-height: 440px;
+    overflow: hidden;
+    padding: 80px 0 0 63px;
+    background: var(--card-bg);
+    border: 1px solid var(--glass-line);
+    border-radius: var(--radius-card);
+  }
+  .words { display: flex; flex-direction: column; gap: 16px; }
+  .words :global(.head) { gap: 16px; }
+  .words :global(.display) { font-size: 44px; line-height: 1.05; letter-spacing: -0.035em; }
+  .words :global(.lede) { font-size: 16px; line-height: 1.6; }
+  .more { align-self: flex-start; font: 500 15px/18px var(--font-sans); color: var(--text-primary); }
+  .more span { display: inline-block; transition: transform var(--dur-hover) ease; }
+  .more:hover span { transform: translateX(2px); }
+  .picture { width: 744px; margin-top: -9px; }
+
+  @media (max-width: 1100px) {
+    .card { grid-template-columns: minmax(0, 1fr); gap: 48px; padding: 56px 0 0 48px; }
+    .picture { width: max(744px, 100%); margin: 0; }
+  }
+  @media (max-width: 640px) {
+    .family { padding-bottom: 88px; }
+    .card { padding: 40px 0 0 24px; gap: 40px; }
+    .words { padding-right: 24px; }
+    .words :global(.display) { font-size: 34px; }
+    .picture { width: 560px; }
+  }
+</style>

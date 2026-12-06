@@ -1,0 +1,33 @@
+---
+title: Tab indicators
+lead: A plugin marks a terminal's tab with a coloured circle and a label.
+---
+
+## Report marks
+
+Declare a `tabIndicator` contribution — it gives the plugin a background page while enabled — then send a complete replacement array:
+
+```js
+cordis.call('host.tabIndicators', [
+  { target: { host: 'studio.local', terminal: '/dev/ttys001' },
+    color: 0x0A84FF, label: 'Building' },
+]);
+```
+
+An empty array clears that session's marks.
+
+## Targets
+
+- `host` is the machine as Cordis names it, lowercased: `<LocalHostName>.local` for a local shell, the `~/.ssh/config` Host for a remote one — never the far side's own `hostname`.
+- `terminal` is the shell's controlling TTY path.
+- No identity, no mark. Titles and working directories are never matched.
+
+## How it is drawn
+
+- One circle in the tab icon's place; the label is its tooltip and accessibility description.
+- A saturated colour pulses with the status ribbon. Grey stays still.
+- A split tab shows its focused terminal's mark. tmux reports the panes of its session, so a job in a pane marks the tab in front of it.
+
+## Limits
+
+At most 512 unique targets, 24-bit integer colours, and non-empty labels up to 256 characters. An invalid update is refused whole. A plugin clears its own marks when its connection drops.

@@ -1,0 +1,42 @@
+---
+/** Previous / next cards (Figma 30:308), in the nav config's reading order. */
+import type { DocsItem } from "./config";
+
+interface Props { prev?: DocsItem; next?: DocsItem; }
+const { prev, next } = Astro.props;
+---
+{(prev || next) && (
+  <nav class="pager" aria-label="Previous and next page">
+    {prev ? (
+      <a class="card" href={prev.href} rel="prev">
+        <span class="hint">Previous</span>
+        <span class:list={["name", { mono: prev.mono }]}>{prev.label}</span>
+      </a>
+    ) : <span />}
+    {next ? (
+      <a class="card next" href={next.href} rel="next">
+        <span class="hint">Next</span>
+        <span class:list={["name", { mono: next.mono }]}>{next.label}</span>
+      </a>
+    ) : <span />}
+  </nav>
+)}
+
+<style>
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 40px; }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 18px;
+    border: 1px solid var(--border-default);
+    border-radius: 8px;
+    transition: border-color var(--dur-hover) ease, background-color var(--dur-hover) ease;
+  }
+  .card:hover { border-color: var(--border-strong); background: var(--docs-side); }
+  .next { text-align: right; }
+  .hint { font: 400 12px/16px var(--font-sans); color: var(--text-tertiary); }
+  .name { font: 500 15px/20px var(--font-sans); color: var(--text-primary); }
+  .mono { font-family: var(--font-mono); font-weight: 400; }
+  @media (max-width: 560px) { .pager { grid-template-columns: 1fr; } }
+</style>

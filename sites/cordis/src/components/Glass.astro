@@ -1,0 +1,45 @@
+---
+/** Glass frame for product UI outside the hero (Register A): a faint pane on a
+ *  20px radius, the product's light blurred behind it, an inner window band.
+ *  Slot content is drawn on the 700×520 design grid: one design point is
+ *  `var(--u)`, which scales with the frame and stops shrinking at 0.8px
+ *  (narrow screens crop the picture instead). */
+interface Props {
+  /** The light behind the frame, e.g. "var(--ember)". */
+  light: string;
+}
+const { light } = Astro.props;
+---
+<div class="glass-wrap glow" style={`--light: ${light}`} data-reveal aria-hidden="true">
+  <div class="glass">
+    <div class="pane"><slot /></div>
+  </div>
+</div>
+
+<style>
+  .glass-wrap {
+    --glow: radial-gradient(closest-side, color-mix(in srgb, var(--light) 38%, transparent), transparent);
+    --glow-inset: 10% -7.5% -5%;
+    --glow-blur: 50px;
+    width: 100%;
+    container-type: inline-size;
+  }
+  .glass {
+    --u: max(calc(100cqw / 700), 0.8px);
+    height: calc(560 * var(--u));
+    overflow: hidden;
+    background: var(--glass-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-glass);
+  }
+  .pane {
+    position: relative;
+    width: calc(700 * var(--u));
+    height: calc(520 * var(--u));
+    margin: calc(19 * var(--u)) -1px 0;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-window);
+    user-select: none;
+  }
+</style>

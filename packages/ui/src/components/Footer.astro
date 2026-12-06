@@ -1,0 +1,89 @@
+---
+/** Identical on both sites (Figma 02 · Footer): the family, both products'
+ *  links and source. The appearance switch lives here, not in the nav. */
+import ProductMark from "./ProductMark.astro";
+import { family, href } from "../family";
+
+const columns = [
+  {
+    title: "Nervi",
+    links: [
+      { label: "Overview", href: href("nervi") },
+      { label: "Docs", href: href("nervi", "/docs/") },
+      { label: "Ingest protocol", href: href("nervi", "/docs/ingest-api/") },
+      { label: "Changelog", href: `${family.nervi.repo}/blob/HEAD/CHANGELOG.md` },
+    ],
+  },
+  {
+    title: "Cordis",
+    links: [
+      { label: "Overview", href: href("cordis") },
+      { label: "SDK", href: href("cordis", "/sdk/") },
+      { label: "Plugins", href: href("cordis", "/docs/web-plugins/") },
+      { label: "Decisions", href: `${family.cordis.repo}/blob/HEAD/PRODUCT.md` },
+    ],
+  },
+  {
+    title: "Source",
+    links: [
+      { label: "Nervi on GitHub", href: family.nervi.repo },
+      { label: "Cordis on GitHub", href: family.cordis.repo },
+      { label: "MIT License", href: `${family.nervi.repo}/blob/HEAD/LICENSE` },
+      { label: "Security", href: `${family.nervi.repo}/security` },
+    ],
+  },
+];
+---
+<footer class="footer">
+  <div class="container">
+    <div class="top">
+      <div class="brand">
+        <div class="marks">
+          <ProductMark product="nervi" href={href("nervi")} />
+          <ProductMark product="cordis" href={href("cordis")} />
+        </div>
+        <p class="t-body-s tagline">Native tools for work that runs elsewhere.</p>
+      </div>
+      <div class="columns">
+        {columns.map((c) => (
+          <div class="column">
+            <p class="t-eyebrow title">{c.title}</p>
+            {c.links.map((l) => <a class="t-body-s" href={l.href}>{l.label}</a>)}
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="bottom">
+      <p class="t-body-s">MIT licensed. Built in the open.</p>
+      <div class="appearance t-eyebrow" role="group" aria-label="Appearance">
+        <button type="button" data-appearance="dark">Dark</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" data-appearance="light">Light</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" data-appearance="system">System</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  import "../scripts/theme.ts";
+</script>
+
+<style>
+  .footer { border-top: 1px solid var(--border-subtle); padding: 64px 0 48px; background: var(--bg-canvas); }
+  .top { display: flex; justify-content: space-between; gap: 48px; flex-wrap: wrap; }
+  .brand { display: flex; flex-direction: column; gap: 16px; }
+  .marks { display: flex; gap: 20px; }
+  .tagline, .bottom { color: var(--text-tertiary); }
+  .columns { display: flex; gap: 72px; flex-wrap: wrap; }
+  .column { display: flex; flex-direction: column; gap: 10px; }
+  .title { color: var(--text-tertiary); }
+  .column a { color: var(--text-secondary); transition: color var(--dur-hover) ease; }
+  .column a:hover { color: var(--text-primary); }
+  .bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 64px; gap: 24px; flex-wrap: wrap; }
+  .appearance { display: flex; gap: 12px; white-space: pre; }
+  .appearance button { color: var(--text-tertiary); transition: color var(--dur-hover) ease; }
+  .appearance button:hover, .appearance button[aria-pressed="true"] { color: var(--text-primary); }
+  @media (max-width: 640px) { .columns { gap: 40px; } }
+</style>

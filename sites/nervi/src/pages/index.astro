@@ -1,0 +1,27 @@
+---
+import Base from "@corporis/ui/layouts/Base.astro";
+import "../styles/nervi.css";
+import { site } from "../site";
+import Hero from "../sections/Hero.astro";
+import ReportsFrom from "../sections/ReportsFrom.astro";
+import SixStates from "../sections/SixStates.astro";
+import Surfaces from "../sections/Surfaces.astro";
+import Machines from "../sections/Machines.astro";
+import Protocol from "../sections/Protocol.astro";
+import Principles from "../sections/Principles.astro";
+import WithCordis from "../sections/WithCordis.astro";
+import GetNervi from "../sections/GetNervi.astro";
+---
+<Base product={site.product} title={site.title} description={site.description} links={[...site.links]} primary={site.primary}>
+  <main>
+    <Hero />
+    <ReportsFrom />
+    <SixStates />
+    <Surfaces />
+    <Machines />
+    <Protocol />
+    <Principles />
+    <WithCordis />
+    <GetNervi />
+  </main>
+</Base>

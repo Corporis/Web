@@ -1,0 +1,54 @@
+---
+/** Every page: head, fonts and tokens, appearance applied before paint, the
+ *  shared nav and footer. Docs pages pass `chrome={false}` and draw their own bar. */
+import "../styles/base.css";
+import "../styles/motion.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import type { Product } from "../family";
+
+interface Link { label: string; href: string; }
+interface Props {
+  product: Product;
+  title: string;
+  description: string;
+  links?: Link[];
+  primary?: Link;
+  chrome?: boolean;
+  theme?: "dark" | "light";
+}
+const { product, title, description, links = [], primary, chrome = true, theme = "dark" } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en" data-theme={theme} data-default-theme={theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content={theme === "dark" ? "#08090a" : "#fbfbfc"} />
+    <script is:inline>
+      (() => {
+        const d = document.documentElement;
+        const a = localStorage.getItem("corporis.appearance");
+        const light = matchMedia("(prefers-color-scheme: light)").matches;
+        if (a === "light" || a === "dark") d.dataset.theme = a;
+        else if (a === "system") d.dataset.theme = light ? "light" : "dark";
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("motion");
+      })();
+    </script>
+  </head>
+  <body data-product={product}>
+    {chrome && primary && <Nav product={product} links={links} primary={primary} />}
+    <slot />
+    {chrome && <Footer />}
+    <script>
+      import "../scripts/motion.ts";
+    </script>
+  </body>
+</html>

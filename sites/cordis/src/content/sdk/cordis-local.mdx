@@ -1,0 +1,28 @@
+---
+title: cordis-local
+lead: A shell on this machine, on a pseudo-terminal. The local counterpart to cordis-ssh.
+---
+
+Same job, same shape, other side of the network: open a terminal, start a shell, move bytes. It links no SSH symbol, so a local terminal needs no protocol stack.
+
+```rust
+let mut shell = Shell::open(Command::login_shell(), WindowSize::new(120, 40))?;
+
+shell.write("uname -sm\n").await?;
+while let Some(output) = shell.next_output().await {
+    if let Output::Bytes(bytes) = output {
+        print!("{}", String::from_utf8_lossy(&bytes));
+    }
+}
+```
+
+## Key types
+
+| Type | Is |
+| --- | --- |
+| `Command` | What to run; `login_shell()` is the person's own |
+| `Shell` | The running PTY: `write`, `next_output`, `resize`, `close` |
+| `WindowSize` | Columns and rows, optionally pixels |
+| `LocalError` | What went wrong |
+
+The PTY comes from `portable-pty`. In `cordis-core`, `Local` wraps this into a `TerminalSession`.

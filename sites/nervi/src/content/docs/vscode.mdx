@@ -1,0 +1,43 @@
+---
+title: VS Code extension
+lead: Jobs in the status bar and the Activity Bar of VS Code or Cursor, from the same hub.
+---
+
+A peer of the menu-bar app and the tmux sidebar. It holds one `GET /v1/stream?surface=vscode` to `127.0.0.1:17890`; it runs no agents and owns no state.
+
+## Commands
+
+| Command | Does |
+| --- | --- |
+| Nervi: Show Jobs | Open the job list |
+| Nervi: Focus Job… | Pick a job and land on it |
+| Nervi: Copy Location / Copy Summary | Copy from the selected job |
+| Nervi: Filter All / Attention / Running / This Folder | Narrow the list |
+| Nervi: Reconnect | Reopen the stream |
+
+## Settings
+
+| Setting | Default | What |
+| --- | --- | --- |
+| `nervi.statusBar.enabled` | `true` | The status bar item |
+| `nervi.badge.enabled` | `true` | Activity Bar badge for asks and problems |
+| `nervi.notifications.ask` | `true` | A gentle toast when an agent needs you |
+| `nervi.filter` | `all` | The job list filter |
+| `nervi.hub.spawn` | `true` | Start `nervi-hub` when nothing answers |
+
+The hub port is not configurable.
+
+## Display only
+
+Focus and Copy — no approve, cancel or submit. System banners stay on the macOS app.
+
+## Develop
+
+```bash
+cd vsc-ext
+npm install
+npm test
+npm run watch
+```
+
+Then Run and Debug → **Run Nervi Extension** (F5), or `./scripts/nervi.sh --vscode`.

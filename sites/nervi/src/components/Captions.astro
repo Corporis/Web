@@ -1,0 +1,24 @@
+---
+/** A row of short facts under a picture: a medium title and one line each. */
+interface Props {
+  items: { title: string; text: string }[];
+}
+const { items } = Astro.props;
+---
+<ul class="captions" style={`--n:${items.length}`}>
+  {items.map((it) => (
+    <li>
+      <p class="title">{it.title}</p>
+      <p class="text">{it.text}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .captions { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 40px; }
+  li { display: flex; flex-direction: column; gap: 6px; }
+  .title { font: 500 15px/1.2 var(--font-sans); color: var(--text-primary); }
+  .text { font: 400 14px/1.5 var(--font-sans); color: var(--text-secondary); }
+  @media (max-width: 900px) { .captions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; } }
+  @media (max-width: 480px) { .captions { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+</style>

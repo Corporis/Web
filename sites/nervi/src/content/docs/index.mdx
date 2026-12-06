@@ -1,0 +1,33 @@
+---
+title: Overview
+lead: Every agent, build and long job reports through one open protocol into a single strip of colour.
+---
+
+## How it fits together
+
+- **Hooks** — the Claude Code, Codex and Grok plugin forwards each lifecycle event to the hub.
+- **Hub** — `nervi-hub` on `127.0.0.1:17890` keeps jobs in memory and decides their status.
+- **Surfaces** — the menu bar, tmux, VS Code and Cordis draw what the hub publishes.
+
+Nervi does not run agents. It shows what they already report.
+
+## Open by design
+
+- **Open protocol** — one `POST /v1/snapshot` is the whole integration contract. See [Ingest API](/docs/ingest-api/).
+- **Open surfaces** — every surface is a plain client of the same stream, so you can write another.
+- **Open by proof** — runtime state lives only in memory, on loopback. The source is MIT.
+
+## Display only
+
+Nervi never runs, approves, cancels or types into an agent. Its actions are Open/Focus, Copy and Log.
+
+## The parts
+
+| Part | Source |
+| --- | --- |
+| Hooks for Claude Code, Codex, Grok | [`plugins/nervi`](https://github.com/Corporis/Nervi/tree/HEAD/plugins/nervi) |
+| Hub daemon | [`crates/nervi-hub`](https://github.com/Corporis/Nervi/tree/HEAD/crates/nervi-hub) |
+| macOS menu-bar app | [`crates/nervi-macos-surface`](https://github.com/Corporis/Nervi/tree/HEAD/crates/nervi-macos-surface) |
+| tmux sidebar | [`surfaces/tmux`](https://github.com/Corporis/Nervi/tree/HEAD/surfaces/tmux) |
+| VS Code / Cursor | [`vsc-ext`](https://github.com/Corporis/Nervi/tree/HEAD/vsc-ext) |
+| Cordis plugin | [`surfaces/cordis`](https://github.com/Corporis/Nervi/tree/HEAD/surfaces/cordis) |

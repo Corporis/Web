@@ -1,0 +1,20 @@
+---
+import { getCollection, render } from "astro:content";
+import Docs from "@corporis/ui/layouts/Docs.astro";
+import { mdxComponents } from "@corporis/ui/components/docs/index.ts";
+import { sdk } from "../../docs/nav";
+
+export async function getStaticPaths() {
+  const pages = await getCollection("sdk");
+  return pages.map((page) => ({
+    params: { slug: page.id === "index" ? undefined : page.id },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const { Content, headings } = await render(page);
+---
+<Docs config={sdk} title={page.data.title} lead={page.data.lead} headings={headings}>
+  <Content components={mdxComponents} />
+</Docs>

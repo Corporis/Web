@@ -1,0 +1,32 @@
+---
+title: tmux
+lead: Pick a session from the inspector and the tab's own shell attaches to it.
+---
+
+## Attach
+
+1. Open a local shell or connect to a host. The machine needs `tmux` on its command path.
+2. Press the tmux button at the bottom right, beside Files. The session list opens in the inspector.
+3. Select a session, or name a new one.
+
+tmux draws its own windows, panes and status line in the same terminal. Cordis does not replace it.
+
+## From the picker
+
+- Create windows, split the current pane, zoom it.
+- Rename or end windows and sessions from their menus.
+- Detach, or the shell row, returns to the prompt.
+- Rows keep their positions across refreshes and renames.
+
+## Keys and wheel
+
+- ⌥1 – ⌥4 choose tmux session N in the selected terminal; N counts one list per host.
+- The wheel goes to tmux, so its own history scrolls; the next key returns to the live prompt.
+
+## When things drop
+
+- Closing the tab only detaches. Ending remote work is a separate, confirmed action.
+- A terminal that reconnects attaches again to its session, if it still exists under the same name and no other tab shows it.
+- Missing tmux, refused commands and connection errors show in the picker.
+
+Ordinary SSH works with tmux turned off. Only the default socket is used.

@@ -1,0 +1,28 @@
+---
+title: cordis-render
+lead: Terminal state to GPU draw — grid layout, cursor, damage and theming over wgpu and glyphon.
+---
+
+It sits beside the core, never inside it, so the core is tested headless and drawn by whatever holds this crate — the view in `cordis-view`.
+
+## Composed
+
+| Engine | For |
+| --- | --- |
+| `wgpu` | GPU submission (Metal, DX12, Vulkan, GLES) |
+| `cosmic-text` | Shaping and font fallback |
+| `glyphon` | The glyph atlas |
+
+Written here: grid layout, cursor, damage-driven redraw, the theming surface.
+
+## Key types
+
+| Type | Is |
+| --- | --- |
+| `TerminalRenderer` | Draws frames to a surface, or `offscreen` |
+| `prepare` | Pure layout: a frame to a draw list, testable without a GPU |
+| `Frame`, `Row`, `Run` | What is drawn |
+| `Palette`, `FontMetrics` | Colours and cell metrics |
+| `NativeAttachment` | Where it draws |
+
+`layout::prepare` is pure, and its tests link no UI framework and no GPU.

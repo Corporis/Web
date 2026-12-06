@@ -1,0 +1,32 @@
+---
+/** Product light (Register A): a blurred ellipse of one hue behind a product
+ *  frame, placed in its relatively positioned parent. Lengths are any CSS. */
+interface Props {
+  x: string;
+  y: string;
+  w: string;
+  h: string;
+  color: string;
+  /** Opacity at the centre, 0–1 (the frame's radial gradient stop). */
+  strength: number;
+  blur?: number;
+  class?: string;
+}
+const { x, y, w, h, color, strength, blur = 45, class: extra } = Astro.props;
+const style = [
+  `left:${x}`, `top:${y}`, `width:${w}`, `height:${h}`,
+  `--c:color-mix(in srgb, ${color} ${Math.round(strength * 100)}%, transparent)`,
+  `--b:${blur}px`,
+].join(";");
+---
+<span class:list={["light", extra]} style={style} aria-hidden="true"></span>
+
+<style>
+  .light {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(closest-side, var(--c), transparent);
+    filter: blur(var(--b));
+  }
+</style>

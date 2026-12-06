@@ -1,0 +1,27 @@
+---
+title: Session history
+lead: Each tab can keep a local archive of its output, beyond the in-memory scrollback.
+---
+
+## What is kept
+
+- 10,000 completed rows per session by default, or Unlimited, plus a snapshot of the primary screen.
+- Soft wraps, wide characters and styles are kept. Full-screen (alternate screen) output is not.
+- Secrets and raw input are never recorded; what the shell displayed is saved as output.
+
+Settings apply to sessions opened or restored after the change.
+
+## Where
+
+`Application Support/Cordis/SessionHistory`: a `tabs.json` manifest and one directory per archive, each holding `history.sqlite`.
+
+- Private to you, excluded from backups, never synced through iCloud.
+- Open tabs keep their files; so do the latest 20 closed tabs.
+
+## Restoring
+
+Reopening a tab reuses its archive and starts a new shell or connection. Recent rows return above a restore separator; the new shell starts below it. Content is restored — processes are not. Tabs open at quit appear in the restore stack after relaunch and do not auto-connect.
+
+## Durability
+
+Writes are batched, with screen checkpoints every 250 ms while content changes and a final one on close, background or quit. A crash may lose the last uncommitted interval; committed updates are atomic. A disk error stops archiving without closing the terminal.

@@ -1,0 +1,28 @@
+---
+title: cordis-terminal
+lead: The terminal engine boundary — bytes in, screen state and damage out.
+---
+
+Semantic input goes the other way, encoded as bytes. Ghostty owns display and input modes, history, links and terminal replies; its types stay behind this crate.
+
+## Headless, and proved so
+
+No network, no GPU, no windowing. `cordis-terminal` links no SSH symbol — the build graph proves it:
+
+```bash
+cargo tree -p cordis-terminal   # must show no russh
+```
+
+## Key types
+
+| Type | Is |
+| --- | --- |
+| `Terminal` | The engine: `new(size)`, `feed(bytes)`, `resize`, `fit` |
+| `Screen`, `Cell`, `Cursor` | Screen state |
+| `ScreenDamage`, `FrameDelta` | What changed |
+| `Input`, `Key`, `Modifiers` | Semantic input |
+| `Palette`, `Rgb` | Colours, answered when the far side asks |
+| `Link`, `Notice`, `Progress` | Links, bells and notifications, progress reports |
+| `Scroll`, `Viewport`, `Found` | History and search |
+
+The build links Ghostty VT 1.0.1.

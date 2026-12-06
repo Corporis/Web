@@ -1,0 +1,32 @@
+/* Motion tokens (Figma 00 · Direction): reveal, text, hover. Elements start
+   visible; the script adds .motion to <html> before paint, so a page without
+   JavaScript or with reduced motion is simply shown. */
+html.motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-reveal),
+    transform var(--dur-reveal) var(--ease-reveal);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html.motion [data-reveal].is-in { opacity: 1; transform: none; }
+
+html.motion [data-words] .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(16px);
+  transition:
+    opacity 700ms var(--ease-reveal),
+    transform 700ms var(--ease-reveal),
+    filter 700ms var(--ease-reveal);
+}
+html.motion [data-words].is-in .word { opacity: 1; transform: none; filter: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0ms !important;
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}

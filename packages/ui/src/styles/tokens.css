@@ -1,0 +1,120 @@
+/* Foundations (Figma 01 · Foundations). Semantic tokens only; status hues
+   carry product meaning and nothing else. Dark is the default. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #08090a;
+  --bg-raised: #0e0f11;
+  --bg-inset: #141518;
+  --bg-hover: #1a1b1f;
+  --border-subtle: rgb(255 255 255 / 0.08);
+  --border-default: rgb(255 255 255 / 0.12);
+  --border-strong: rgb(255 255 255 / 0.2);
+  --text-primary: #f2f3f5;
+  --text-secondary: #9a9ea6;
+  --text-tertiary: #62666e;
+  --text-inverse: #08090a;
+  --accent: #7aa2ff;
+  --action-primary: #f2f3f5;
+  --status-problem: #ff453a;
+  --status-attention: #ff9f0a;
+  --status-running: #0a84ff;
+  --status-monitor: #bf5af2;
+  --status-success: #30d158;
+  --status-idle: #8e8e93;
+  /* Product light: each site is lit by its own colour (Nervi blue, Cordis ember). */
+  --product-nervi: #0a84ff;
+  --product-cordis: #ff6a3d;
+  /* Display lines: white → grey, on display text only. */
+  --display-gradient: linear-gradient(180deg, #ffffff 0%, #a3a7af 100%);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #fbfbfc;
+  --bg-raised: #f4f4f6;
+  --bg-inset: #ececef;
+  --bg-hover: #e4e4e8;
+  --border-subtle: rgb(0 0 0 / 0.06);
+  --border-default: rgb(0 0 0 / 0.1);
+  --border-strong: rgb(0 0 0 / 0.18);
+  --text-primary: #0b0c0e;
+  --text-secondary: #55585f;
+  --text-tertiary: #8a8d94;
+  --text-inverse: #fbfbfc;
+  --accent: #2f5fd8;
+  --action-primary: #0b0c0e;
+  --status-problem: #ff3b30;
+  --status-attention: #ff9500;
+  --status-running: #007aff;
+  --status-monitor: #af52de;
+  --status-success: #28cd41;
+  --status-idle: #8e8e93;
+  --display-gradient: linear-gradient(180deg, #0b0c0e 0%, #55585f 100%);
+}
+
+[data-product="nervi"] { --product: var(--product-nervi); }
+[data-product="cordis"] { --product: var(--product-cordis); }
+
+/* Register A glass and cards around product pictures. */
+:root {
+  --glass-bg: rgb(255 255 255 / 0.03);
+  --glass-line: rgb(255 255 255 / 0.08);
+  --card-bg: #0e0f10;
+  --cell-bg: #0c0d0e;
+  --radius-glass: 20px;
+  --radius-card: 24px;
+}
+
+/* Display lines fade to each product's grey: cool for Nervi, ember-warmed for Cordis. */
+[data-theme="dark"] [data-product="nervi"] { --display-gradient: linear-gradient(180deg, #ffffff 0%, #9ba1ab 100%); }
+[data-theme="dark"] [data-product="cordis"] { --display-gradient: linear-gradient(180deg, #ffffff 0%, #a39c98 100%); }
+
+/* Homepage chapters are 140 tall at desktop (both frames). */
+@media (min-width: 1101px) {
+  [data-product] main { --chapter: 140px; }
+}
+
+:root {
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-code: "JetBrains Mono", ui-monospace, monospace;
+
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --space-128: 128px;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-window: 12px;
+
+  /* Grid: 1440 desktop, 12 cols, 24 gutters, 120 margins (content 1200). */
+  --content: 1200px;
+  --margin: 120px;
+  --chapter: 160px;
+  --header-gap: 56px;
+
+  /* Motion (Figma 00 · Direction, Motion table). */
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-state: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-reveal: 800ms;
+  --dur-state: 280ms;
+  --dur-hover: 150ms;
+
+  --shadow-float: 0 24px 64px rgb(0 0 0 / 0.45), 0 2px 8px rgb(0 0 0 / 0.3);
+}
+
+@media (max-width: 1100px) {
+  :root { --margin: 40px; --chapter: 120px; }
+}
+@media (max-width: 640px) {
+  :root { --margin: 20px; --chapter: 88px; --header-gap: 40px; }
+}

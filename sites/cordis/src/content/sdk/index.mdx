@@ -1,0 +1,54 @@
+---
+title: Overview
+lead: Components an application imports to embed a working SSH terminal.
+---
+
+The ecosystem has terminal applications and terminal engine crates. Cordis is the layer between them: an embeddable, styleable SSH terminal with a stable API.
+
+## Two imports
+
+- **`cordis-core`** — sessions, their leases and files, the error model and the frontend contract.
+- **`cordis-view`** — `TerminalView`, which a GPUI program places in its own layout.
+
+Everything under them is an implementation detail a consumer never names.
+
+## Composed, not rewritten
+
+| Engine | For |
+| --- | --- |
+| `russh` | SSH |
+| `libghostty-vt` | Terminal emulation (Ghostty VT 1.0.1) |
+| `aws-lc-rs` | Cryptography (`ring` on Windows) |
+| `wgpu`, `glyphon` | GPU drawing and glyphs |
+| `russh-sftp` | Files |
+
+Cordis owns the lifecycle that binds them, the errors you see, and the API.
+
+## Boundaries the build proves
+
+- `cordis-terminal` links no SSH symbol. `cargo tree -p cordis-terminal` shows no `russh`.
+- The frontend contract carries no UI toolkit types. The render surface takes a `CAMetalLayer` or an `HWND`.
+- The SDK never names its consumers. The Cordis app is just the first one.
+
+## Build
+
+```bash
+git clone https://github.com/Corporis/Cordis && cd Cordis
+cargo build
+cargo test
+```
+
+- Rust is pinned in `rust-toolchain.toml` (1.100.0); crates need 1.98.1+.
+- macOS links Ghostty VT's upstream static library. Linux and Windows MSVC need Zig 0.17 on `PATH`.
+- The first build fetches and verifies the pinned Ghostty release files.
+- GPUI comes from Zed's repository at tag `v1.31.0`; use the same tag in your program.
+
+The crates are not on crates.io. Depend on the repository:
+
+```toml title="Cargo.toml"
+[dependencies]
+cordis-core = { git = "https://github.com/Corporis/Cordis" }
+cordis-view = { git = "https://github.com/Corporis/Cordis" }
+```
+
+MIT licensed.

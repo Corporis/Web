@@ -1,0 +1,33 @@
+---
+title: Privacy
+lead: Your jobs stay in memory, on loopback, on your machines.
+---
+
+## What stays where
+
+| Data | Where | For how long |
+| --- | --- | --- |
+| Jobs, timelines, last prompt | `nervi-hub` memory | Until the job ends or the hub stops |
+| Machine identity, remote hosts | `~/.nervi/` | Until you remove them |
+| App settings | macOS defaults, `app.nervi.Nervi` | Until you remove them |
+| Logs | `~/Library/Logs/Nervi/` on macOS | 14 days |
+
+Jobs never touch disk.
+
+## What leaves this machine
+
+Nothing, unless you turn on a remote host. Then your local hub reads that host's jobs over your own `ssh` — a forward to its hub, never to a server of ours. Nervi sends no telemetry.
+
+## Who can read the hub
+
+- Only processes on this machine: the hub binds `127.0.0.1` and refuses other peers.
+- Not a website you visit: requests must name a loopback host, and pages must be loopback pages.
+- No credentials are kept. Nervi never edits `~/.ssh/config`.
+
+## What Nervi can do to an agent
+
+Nothing. It never runs, approves, cancels or types into an agent. Its actions are Open/Focus, Copy and Log.
+
+## Report a vulnerability
+
+Privately, through **Report a vulnerability** on the [Security tab](https://github.com/Corporis/Nervi/security/advisories/new). Include the hub's `release` from `/v1/health`.

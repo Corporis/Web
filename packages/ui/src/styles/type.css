@@ -1,0 +1,28 @@
+/* Type scale (Figma 01 · Foundations). Classes, so markup says what a line is. */
+.t-display-xl { font: 600 84px/88px var(--font-sans); letter-spacing: -0.045em; }
+.t-display-l  { font: 600 52px/56px var(--font-sans); letter-spacing: -0.03em; }
+.t-display-m  { font: 600 40px/44px var(--font-sans); letter-spacing: -0.025em; }
+.t-heading-m  { font: 600 28px/34px var(--font-sans); letter-spacing: -0.018em; }
+.t-heading-s  { font: 500 18px/26px var(--font-sans); letter-spacing: -0.008em; }
+.t-body-l     { font: 400 18px/28px var(--font-sans); letter-spacing: -0.006em; }
+.t-body-m     { font: 400 15px/24px var(--font-sans); letter-spacing: -0.003em; }
+.t-body-s     { font: 400 13px/20px var(--font-sans); }
+.t-label      { font: 500 13px/20px var(--font-sans); letter-spacing: -0.002em; }
+.t-eyebrow    { font: 500 12px/16px var(--font-mono); }
+.t-code       { font: 400 13px/21px var(--font-code); }
+
+.gradient-text {
+  background: var(--display-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (max-width: 1100px) {
+  .t-display-xl { font-size: 64px; line-height: 68px; letter-spacing: -0.03em; }
+  .t-display-l  { font-size: 44px; line-height: 48px; }
+}
+@media (max-width: 640px) {
+  .t-display-xl { font-size: 40px; line-height: 44px; letter-spacing: -0.025em; }
+  .t-display-l  { font-size: 34px; line-height: 38px; }
+}

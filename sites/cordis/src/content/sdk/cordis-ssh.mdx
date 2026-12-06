@@ -1,0 +1,32 @@
+---
+title: cordis-ssh
+lead: SSH — transport, authentication, host trust, channels and interactive shells.
+---
+
+`russh` provides the protocol. This crate owns what a consumer sees: domain types, the error model, host-trust policy and the shape of an authentication exchange. It knows nothing about grids or colours; it moves bytes.
+
+## The sequence, in the types
+
+```text
+Endpoint ──connect(verifier)──▶ Connection ──authenticate──▶ Session ──shell──▶ Shell
+```
+
+## Key types
+
+| Type | Is |
+| --- | --- |
+| `Endpoint` | Host and port |
+| `HostVerifier` | Your trust decision, asked before any credential is sent |
+| `Verdict` | `Trusted` or `Rejected` |
+| `RejectAll` | The default verifier |
+| `Connection` | Connected, not yet authenticated: `password`, `private_key`, `device_key`, `interactive` |
+| `Step` | What authentication needs next |
+| `Session` | Authenticated: `shell`, `exec`, `direct_tcpip`, `subsystem` |
+| `Shell` | An interactive channel |
+| `SshError` | What went wrong |
+
+## Host trust
+
+`HostVerifier::verify` runs during the handshake. It may also list `@cert-authority` keys for an endpoint; then the server's host certificate is checked first. Keyboard-interactive is generic, never assumed to mean a one-time code.
+
+`Connection::connect_over` runs SSH over any byte stream — see [cordis-tunnel](/sdk/cordis-tunnel/).

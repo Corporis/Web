@@ -1,0 +1,43 @@
+---
+/** A feature's words (Figma 01/03/06 text column): eyebrow, two-line display,
+ *  lede and the ember-dashed claims. Centred for the full-width chapters. */
+import Eyebrow from "@corporis/ui/components/Eyebrow.astro";
+import Display from "@corporis/ui/components/Display.astro";
+
+interface Props {
+  eyebrow: string;
+  dot: string;
+  lines: string[];
+  lede?: string;
+  claims?: string[];
+  align?: "start" | "center";
+}
+const { eyebrow, dot, lines, lede, claims = [], align = "start" } = Astro.props;
+---
+<div class:list={["feature", align]}>
+  <div data-reveal><Eyebrow color={dot}>{eyebrow}</Eyebrow></div>
+  <Display lines={lines} align={align} />
+  {lede && <p class="lede t-body-l" data-reveal style="--reveal-delay: 120ms">{lede}</p>}
+  {claims.length > 0 && (
+    <ul class="claims t-body-m" data-reveal style="--reveal-delay: 200ms">
+      {claims.map((c) => <li>{c}</li>)}
+    </ul>
+  )}
+</div>
+
+<style>
+  .feature { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+  .center { align-items: center; text-align: center; }
+  .lede { color: var(--text-secondary); }
+  .center .lede { max-width: 640px; }
+  .claims { display: flex; flex-direction: column; gap: 12px; padding-top: 8px; color: var(--text-secondary); }
+  .claims li { display: flex; gap: 12px; }
+  .claims li::before {
+    content: "";
+    flex: none;
+    width: 12px;
+    height: 1px;
+    margin-top: 11px;
+    background: var(--ember);
+  }
+</style>

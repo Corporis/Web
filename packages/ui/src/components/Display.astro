@@ -1,0 +1,21 @@
+---
+/** Display headline: two lines, the second in the white → grey gradient, words
+ *  rising in on first view. Pass the lines as `lines` (a string array). */
+interface Props {
+  lines: string[];
+  as?: "h1" | "h2";
+  size?: "xl" | "l";
+  align?: "start" | "center";
+  class?: string;
+}
+const { lines, as: Tag = "h2", size = "l", align = "start", class: extra } = Astro.props;
+---
+<Tag class:list={["display", `t-display-${size}`, align, extra]} data-words>
+  {lines.map((line, i) => <span class:list={["line", { "gradient-text": i > 0 }]}>{line}</span>)}
+</Tag>
+
+<style>
+  .display { color: var(--text-primary); }
+  .line { display: block; }
+  .center { text-align: center; }
+</style>

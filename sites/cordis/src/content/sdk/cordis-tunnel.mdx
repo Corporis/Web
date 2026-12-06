@@ -1,0 +1,24 @@
+---
+title: cordis-tunnel
+lead: Byte streams that are not a plain socket — an HTTP proxy's CONNECT, and a WebSocket over TLS.
+---
+
+An SSH handshake needs only something that reads and writes bytes. Sometimes the way out is a proxy's `CONNECT`; sometimes the far machine is a WebSocket behind an edge that forwards to its SSH port. This crate opens those and hands back one `Stream`.
+
+```text
+Transport ──open(timeout)──▶ [TCP] ──CONNECT?──▶ [TLS ─▶ WebSocket]? ──▶ Stream
+```
+
+## Key types
+
+| Type | Is |
+| --- | --- |
+| `Transport` | `tcp(host, port)` or `websocket(address)`, plus `header` and `proxy` |
+| `Stream` | The opened byte stream |
+| `ProxyRules` | Which proxy to use; `from_environment()` only when asked |
+| `ProxyServer`, `ProxyCredentials` | A proxy and its login |
+| `TunnelError` | What went wrong |
+
+It knows nothing about SSH or which service runs the edge, and reads no files. `tungstenite`, `rustls` and `httparse` types stop here.
+
+In `cordis-core`, pass one to a dial with `Route::over(transport)`.

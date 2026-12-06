@@ -1,0 +1,71 @@
+---
+title: tmux plugin
+lead: A sidebar of every job, grouped by host, beside the pane you are working in.
+---
+
+The sidebar reads the same `nervi-hub` as the menu-bar app: a filter bar, the job list and a foldable Prompt / Git panel.
+
+## Install
+
+```bash
+cargo install --path crates/nervi-tmux-surface
+```
+
+Then load it from `~/.tmux.conf`, one of three ways:
+
+```bash title="~/.tmux.conf"
+# with TPM
+set -g @plugin 'Corporis/Nervi'
+
+# or from a checkout
+run-shell ~/path/to/nervi/surfaces/tmux/nervi.tmux
+
+# or with the helper already on PATH
+run-shell "nervi-tmux-surface install"
+```
+
+`./scripts/nervi.sh --build --tmux --tmux-reload` does all of it from a checkout.
+
+## Open and close
+
+| Key | Action |
+| --- | --- |
+| `prefix + e` (closed) | Open the sidebar, focused |
+| `prefix + e` (open, unfocused) | Focus the sidebar |
+| `prefix + e` (open, focused) | Back to the content pane |
+| `prefix + q` (sidebar focused) | Close the sidebar |
+| `q` / `Esc` | Unfocus |
+
+Elsewhere `prefix + q` stays tmux's `display-panes`.
+
+## Inside the sidebar
+
+| Key | Action |
+| --- | --- |
+| `j` / `k` | Move the selection; the panel previews the job |
+| `Enter` | Jump to the job's tmux pane, else open its IDE link |
+| `h` / `l` / `Tab` | Cycle the status filter |
+| `Shift+Tab` | Prompt ⇄ Git |
+| `Ctrl-d` / `Ctrl-u` | Scroll the panel |
+| `Space` | Fold the panel to its title |
+
+Click selects a row; double-click jumps. The wheel moves the selection over the list and scrolls over the panel.
+
+## Options
+
+| Option | Default |
+| --- | --- |
+| `@nervi_sidebar_width` | `15%` |
+| `@nervi_sidebar_position` | `left` |
+| `@nervi_sidebar_bottom_height` | `20` |
+| `@nervi_sidebar_auto_create` | `on` |
+| `@nervi_sidebar_key` | `e` |
+| `@nervi_sidebar_close_key` | `q` |
+
+## Display only
+
+`Enter` jumps; there is no approve or cancel. Notifications stay on the macOS app.
+
+```bash
+./scripts/nervi.sh --verify-tmux   # end to end, in an isolated tmux
+```

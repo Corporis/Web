@@ -1,0 +1,43 @@
+---
+/** Nervi's status panel as the app draws it: the PNGs that
+ *  `./scripts/nervi.sh --snapshot` renders from the app's own views over the
+ *  hub's sample jobs (regenerate there, copy into `assets/app/nervi/`). The
+ *  light picture shows in the light appearance. Width follows the host:
+ *  `--panel-u` is CSS px per 340-pt panel unit, as the layouts size it. */
+import { Image } from "astro:assets";
+import dark from "../assets/app/nervi/panel-dark.png";
+import light from "../assets/app/nervi/panel-light.png";
+import expanded from "../assets/app/nervi/panel-expanded-dark.png";
+
+interface Props {
+  /** `expanded` shows the details of the job that needs you. */
+  expanded?: boolean;
+  class?: string;
+}
+const { expanded: isExpanded = false, class: extra } = Astro.props;
+const alt = "Nervi's status panel: one job possibly stuck, one waiting on you, three running, one finished.";
+---
+<div class:list={["nervi-panel", extra]}>
+  {isExpanded
+    ? <Image src={expanded} alt={alt} widths={[640, 960, expanded.width]} sizes="(max-width: 640px) 90vw, 560px" />
+    : <>
+        <Image class="dark" src={dark} alt={alt} widths={[460, 920]} sizes="(max-width: 640px) 90vw, 560px" />
+        <Image class="light" src={light} alt="" widths={[460, 920]} sizes="(max-width: 640px) 90vw, 560px" />
+      </>}
+</div>
+
+<style>
+  .nervi-panel {
+    width: calc(340 * var(--panel-u, 1.5px));
+    max-width: 100%;
+    border-radius: calc(10 * var(--panel-u, 1.5px));
+    overflow: hidden;
+    border: 1px solid var(--border-default);
+    box-shadow: var(--shadow-float);
+    background: #1e1e1e;
+  }
+  .nervi-panel :global(img) { display: block; width: 100%; height: auto; }
+  .nervi-panel :global(img.light) { display: none; }
+  :global([data-theme="light"]) .nervi-panel :global(img.light) { display: block; }
+  :global([data-theme="light"]) .nervi-panel :global(img.dark) { display: none; }
+</style>

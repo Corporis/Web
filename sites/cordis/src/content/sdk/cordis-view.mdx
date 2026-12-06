@@ -1,0 +1,32 @@
+---
+title: cordis-view
+lead: The terminal any GPUI program embeds — a session's screen drawn by cordis-render, shown and driven as a GPUI view.
+---
+
+`cordis-view → { cordis-render, cordis-core }`. It joins the frontend contract to the renderer.
+
+## Key types
+
+| Type | Is |
+| --- | --- |
+| `TerminalView` | The whole terminal: fits the grid, takes keys, IME, pointer and wheel |
+| `TerminalEvent` | The one event type it tells its host with |
+| `TerminalStyle` | Palette, accent, font points and faces, padding, glass |
+| `ChildSurface` | The native surface the view draws into (macOS, iOS, Windows) |
+| `RenderSurface` | A surface over a `CAMetalLayer` or an `HWND`, for non-GPUI hosts |
+
+## Modules
+
+- `keys` — which key sends what.
+- `selection` — which text a drag chooses.
+- `links` — which links open, e.g. `links::web_address`.
+
+## Examples
+
+```bash
+cargo run -p cordis-view --example embed   # a shell in a window
+cargo run -p cordis-view --example phone   # the same view, as on an iPhone
+cargo run --release -p cordis-view --bin frame-cost   # frame cost
+```
+
+See [Embed a terminal](/sdk/embed/).

@@ -1,0 +1,40 @@
+---
+title: cordis-core
+lead: The public API a consumer imports — session orchestration over a byte stream and a terminal engine.
+---
+
+It binds a remote or local byte stream to the terminal engine and owns their shared lifecycle. `russh`, `libghostty-vt` and the async runtime stay underneath.
+
+## Shape
+
+```rust
+let session = Dial::new(Endpoint::new("example.org", 22), "scientist")
+    .verifier(verifier)
+    .size(ScreenSize::new(120, 40))
+    .connect(vec![Credential::Password("…".into())])
+    .await?;
+
+session.send(&Input::key(Key::Enter))?;
+
+while session.changed().await {
+    render(&session.frame());
+}
+```
+
+## Key types
+
+| Type | Is |
+| --- | --- |
+| `Dial`, `Local` | Builders: a host, or this machine |
+| `TerminalSession` | A shell and the screen it draws |
+| `ScreenFrame`, `FrameUpdate` | The frontend contract: the screen, and rows changed |
+| `Connection` | The lease: second commands, files, forwards |
+| `Forwards`, `RemoteFiles` | Port forwards and SFTP on a lease |
+| `CordisError`, `DialError` | Failures, as sentences |
+| `Producer` | Anything that yields terminal bytes |
+
+## Re-exports
+
+`ssh`, `local_shell`, `terminal`, `files` and `tunnel` are the crates below, re-exported, so one import reaches them. `composition()` lists what this build is made of, for an about screen.
+
+See [Sessions & leases](/sdk/sessions/).

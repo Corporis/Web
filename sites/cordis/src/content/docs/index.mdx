@@ -1,0 +1,29 @@
+---
+title: Overview
+lead: A native SSH terminal. tmux one click away, files over the same connection.
+---
+
+Cordis is the app built on the Cordis SDK, and its first consumer. It is for people whose real work runs on remote machines: developers and operators across many servers, and researchers starting long jobs on clusters.
+
+## What sets it apart
+
+- **tmux, one click away** — the inspector lists a host's sessions and windows; picking one attaches the tab's own shell.
+- **One lease carries everything** — files (SFTP), port forwards and tmux commands ride on the session's connection, on `localhost` too.
+- **Quiet chrome** — icon-only controls, a GPU-drawn terminal, and the system's own menus on a Mac.
+- **Open SDK underneath** — MIT, embeddable in any app. See the [SDK](/sdk/).
+
+## Where it runs
+
+macOS today, written once in Rust with GPUI. Windows is next; other platforms are not decided. It is free.
+
+## How it is organised
+
+Host → terminal tab → original shell or tmux session → window → pane.
+
+- **Hosts** — one library. On a Mac it syncs through iCloud, and `~/.ssh/config` is offered for import but never written.
+- **`localhost`** is an ordinary host and opens at launch.
+- **Connection states** — Connecting, Needs authentication, Connected, Disconnected, Ended. After a disconnect the last screen stays as a read-only snapshot.
+
+## Security
+
+Host verification is strict; `~/.ssh/known_hosts` is only read. Keys, passwords and generic keyboard-interactive are supported. Passwords and private keys sync with the host library, encrypted, and are never logged.

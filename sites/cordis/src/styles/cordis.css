@@ -1,0 +1,28 @@
+/* Cordis product light (Figma "Cordis — v2 Desktop 1440"): the homepage is
+   lit only by ember and its two companions. */
+:root {
+  --ember: var(--product-cordis);
+  --ember-amber: #ffb224;
+  --ember-red: #e5484d;
+  --ember-peach: #ffb59a;
+  --ember-line: rgb(255 155 115 / 0.55);
+  --ember-packet: #ffd2bf;
+  --files-blue: #3e8bff;
+}
+
+/* Feature split (Figma 01/03/06): 420 words, 80 gap, 700 picture. */
+.split {
+  display: grid;
+  grid-template-columns: 420px minmax(0, 700px);
+  gap: 80px;
+  align-items: center;
+}
+.split.picture-first { grid-template-columns: minmax(0, 700px) 420px; }
+@media (max-width: 1100px) {
+  .split, .split.picture-first {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+    max-width: calc(700px + 2 * var(--margin));
+  }
+  .split.picture-first > :first-child { order: 1; }
+}

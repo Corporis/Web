@@ -1,0 +1,95 @@
+---
+/** 03 · Files (Figma 28:500): a ⌘-clicked path opens in the editor; when both
+ *  sides changed, the app asks (copy from desktop/src/file_edit/conflict.rs). */
+import { Image } from "astro:assets";
+import FeatureText from "../components/FeatureText.astro";
+import Glass from "../components/Glass.astro";
+import appIcon from "../assets/cordis-app-icon.png";
+
+const verbs = ["Save as Copy", "Replace", "Discard My Changes", "Later"];
+---
+<section id="files" class="chapter" aria-label="Files">
+  <div class="container split picture-first">
+    <Glass light="var(--files-blue)">
+      <div class="shell">
+        <p class="prompt">gpu-box ~/projects/polymer-md ❯ rg -l "cutoff"</p>
+        <p>configs/run-14.yaml</p>
+        <p><span class="link">src/potential.py</span><span class="tip">⌘-click to open</span></p>
+        <p>src/neighbor_list.py</p>
+      </div>
+      <div class="alert">
+        <Image src={appIcon} alt="" width={48} height={48} densities={[1, 2, 3]} class="icon" />
+        <p class="title">“potential.py” Changed on gpu-box</p>
+        <div class="verbs">
+          {verbs.map((v, i) => <span class:list={["verb", { primary: i === 0 }]}>{v}</span>)}
+        </div>
+      </div>
+    </Glass>
+    <FeatureText
+      eyebrow="Files"
+      dot="var(--files-blue)"
+      lines={["Files where", "the shell is."]}
+      lede="⌘-click a printed path. It opens in your editor; saves go back."
+      claims={["Transfers land whole or not at all.", "Nothing is overwritten unasked.", "Paste an image; its path is typed."]}
+    />
+  </div>
+</section>
+
+<style>
+  .shell {
+    position: absolute;
+    left: calc(31 * var(--u));
+    top: calc(36 * var(--u));
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-code);
+    font-size: calc(13 * var(--u));
+    line-height: calc(24 * var(--u));
+    color: #c9ccd2;
+    white-space: pre;
+  }
+  .prompt, .link { color: #7aa2ff; }
+  .link { text-decoration: underline; text-underline-offset: calc(2 * var(--u)); }
+  .tip {
+    margin-left: calc(11 * var(--u));
+    padding: calc(4 * var(--u)) calc(8 * var(--u));
+    background: #2a2b2f;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: calc(5 * var(--u));
+    font: 400 calc(11 * var(--u)) / 1.2 var(--font-sans);
+    color: rgb(230 231 234 / 0.8);
+  }
+
+  /* The app's conflict sheet, as macOS draws an alert. */
+  .alert {
+    position: absolute;
+    /* On narrow screens the picture is cropped; keep the sheet in view. */
+    left: min(calc(339 * var(--u)), calc(100cqw - 320 * var(--u)));
+    top: calc(195 * var(--u));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(14 * var(--u));
+    width: calc(300 * var(--u));
+    padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(16 * var(--u));
+    background: rgb(43 44 48 / 0.98);
+    border: 0.5px solid rgb(255 255 255 / 0.12);
+    border-radius: calc(12 * var(--u));
+    box-shadow: 0 calc(20 * var(--u)) calc(48 * var(--u)) rgb(0 0 0 / 0.55);
+    font-family: var(--font-sans);
+    color: #fff;
+  }
+  .alert :global(.icon) { width: calc(48 * var(--u)); height: calc(48 * var(--u)); }
+  .title { font-size: calc(13 * var(--u)); font-weight: 600; line-height: 1.25; text-align: center; }
+  .verbs { display: flex; flex-direction: column; gap: calc(14 * var(--u)); align-self: stretch; }
+  .verb {
+    padding: calc(6 * var(--u)) 0;
+    border-radius: calc(6 * var(--u));
+    background: rgb(255 255 255 / 0.12);
+    font-size: calc(12 * var(--u));
+    font-weight: 500;
+    line-height: calc(15 * var(--u));
+    text-align: center;
+  }
+  .verb.primary { background: #0a84ff; }
+</style>

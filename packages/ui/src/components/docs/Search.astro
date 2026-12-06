@@ -1,0 +1,231 @@
+---
+/** The docs bar's search field (Figma 30:213) and the dialog it opens.
+ *  Full text comes from Pagefind, built after `astro build` over every page's
+ *  `data-pagefind-body`, filtered to this docs section. Where no index exists
+ *  (astro dev) it falls back to matching page titles from the nav config. */
+import type { DocsConfig } from "./config";
+
+interface Props { config: DocsConfig; }
+const { config } = Astro.props;
+const pages = config.sections.flatMap((s) =>
+  s.items.map((i) => ({ title: i.label, section: s.title, url: i.href })),
+);
+---
+<button type="button" class="field" data-search-open aria-haspopup="dialog">
+  <span class="placeholder">{config.searchPlaceholder}</span>
+  <kbd class="kbd">⌘K</kbd>
+</button>
+
+<dialog class="search" data-search data-filter={config.label} data-pages={JSON.stringify(pages)} aria-label="Search">
+  <form method="dialog" class="bar">
+    <input
+      class="input"
+      type="search"
+      name="q"
+      placeholder={config.searchPlaceholder}
+      autocomplete="off"
+      spellcheck="false"
+      aria-controls="docs-search-results"
+      data-search-input
+    />
+    <button class="esc kbd" value="close" aria-label="Close search">esc</button>
+  </form>
+  <ul id="docs-search-results" class="results" role="listbox" data-search-results></ul>
+  <p class="note" data-search-note hidden></p>
+</dialog>
+
+<script>
+  interface Hit { url: string; title: string; excerpt?: string; section?: string; }
+  interface PagefindResult { data(): Promise<{ url: string; excerpt: string; meta: { title?: string }; sub_results?: { url: string; title: string; excerpt: string }[] }> }
+  interface Pagefind {
+    options(o: object): Promise<void>;
+    debouncedSearch(q: string, o: object, ms: number): Promise<{ results: PagefindResult[] } | null>;
+  }
+
+  const MAX_RESULTS = 8;
+  const DEBOUNCE_MS = 120;
+  const dialog = document.querySelector<HTMLDialogElement>("[data-search]");
+  const input = dialog?.querySelector<HTMLInputElement>("[data-search-input]");
+  const list = dialog?.querySelector<HTMLUListElement>("[data-search-results]");
+  const note = dialog?.querySelector<HTMLParagraphElement>("[data-search-note]");
+
+  if (dialog && input && list && note) {
+    const filter = dialog.dataset.filter ?? "";
+    const pages: Hit[] = JSON.parse(dialog.dataset.pages ?? "[]");
+    let pagefind: Promise<Pagefind | null> | null = null;
+    let active = -1;
+
+    const load = (): Promise<Pagefind | null> =>
+      (pagefind ??= import(/* @vite-ignore */ `${location.origin}/pagefind/pagefind.js`)
+        .then(async (module: Pagefind) => {
+          await module.options({ excerptLength: 16 });
+          return module;
+        })
+        .catch(() => null));
+
+    const open = () => {
+      if (dialog.open) return;
+      dialog.showModal();
+      input.select();
+      void load();
+    };
+
+    const select = (index: number) => {
+      const rows = [...list.querySelectorAll<HTMLAnchorElement>("a")];
+      if (rows.length === 0) return;
+      active = (index + rows.length) % rows.length;
+      rows.forEach((row, i) => row.setAttribute("aria-selected", String(i === active)));
+      rows[active]?.scrollIntoView({ block: "nearest" });
+    };
+
+    const render = (hits: Hit[], message: string) => {
+      list.replaceChildren(
+        ...hits.map((hit) => {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = hit.url;
+          a.setAttribute("role", "option");
+          const title = document.createElement("span");
+          title.className = "hit-title";
+          title.textContent = hit.title;
+          a.append(title);
+          const detail = document.createElement("span");
+          detail.className = "hit-detail";
+          // Pagefind escapes page text and adds only <mark>.
+          if (hit.excerpt) detail.innerHTML = hit.excerpt;
+          else detail.textContent = hit.section ?? "";
+          a.append(detail);
+          li.append(a);
+          return li;
+        }),
+      );
+      note.hidden = message === "";
+      note.textContent = message;
+      active = -1;
+      if (hits.length > 0) select(0);
+    };
+
+    const byTitle = (query: string): Hit[] =>
+      pages.filter((p) => p.title.toLowerCase().includes(query.toLowerCase())).slice(0, MAX_RESULTS);
+
+    const search = async () => {
+      const query = input.value.trim();
+      if (query === "") return render([], "");
+      const engine = await load();
+      if (!engine) {
+        const hits = byTitle(query);
+        return render(hits, hits.length ? "" : "No page titles match. Full text is searched in the built site.");
+      }
+      const found = await engine.debouncedSearch(query, { filters: { section: filter } }, DEBOUNCE_MS);
+      if (!found || input.value.trim() !== query) return;
+      const data = await Promise.all(found.results.slice(0, MAX_RESULTS).map((r) => r.data()));
+      const hits = data.map((d) => {
+        const sub = d.sub_results?.[0];
+        return { url: sub?.url ?? d.url, title: d.meta.title ?? d.url, excerpt: sub?.excerpt ?? d.excerpt };
+      });
+      render(hits, hits.length ? "" : `Nothing matches “${query}”.`);
+    };
+
+    document.addEventListener("keydown", (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (dialog.open) dialog.close();
+        else open();
+      }
+    });
+    document.querySelectorAll("[data-search-open]").forEach((b) => b.addEventListener("click", open));
+    input.addEventListener("input", () => void search());
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown") { event.preventDefault(); select(active + 1); }
+      else if (event.key === "ArrowUp") { event.preventDefault(); select(active - 1); }
+      else if (event.key === "Enter") {
+        event.preventDefault();
+        const target = list.querySelectorAll<HTMLAnchorElement>("a")[Math.max(active, 0)];
+        if (target) location.href = target.href;
+      }
+    });
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 360px;
+    max-width: 100%;
+    height: 36px;
+    padding: 0 8px 0 12px;
+    border: 1px solid var(--docs-line);
+    border-radius: 6px;
+    background: var(--docs-field);
+    color: var(--text-tertiary);
+    text-align: left;
+    transition: border-color var(--dur-hover) ease;
+  }
+  .field:hover { border-color: var(--border-strong); }
+  .placeholder { flex: 1; min-width: 0; font: 400 13px/16px var(--font-sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .kbd {
+    flex: none;
+    padding: 2px 6px;
+    border: 1px solid var(--border-default);
+    border-radius: 4px;
+    background: var(--bg-canvas);
+    font: 400 11px/14px var(--font-mono);
+    color: var(--docs-faint);
+  }
+
+  .search {
+    width: min(640px, calc(100vw - 32px));
+    max-height: min(560px, calc(100vh - 160px));
+    margin: 12vh auto auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+  .search[open] { display: flex; flex-direction: column; }
+  .search::backdrop { background: rgb(0 0 0 / 0.28); }
+  .bar { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--docs-line); }
+  .input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    font: 400 15px/24px var(--font-sans);
+    color: var(--text-primary);
+  }
+  .input::-webkit-search-cancel-button { display: none; }
+  .input::placeholder { color: var(--text-tertiary); }
+  .esc { cursor: pointer; }
+  .results { overflow-y: auto; padding: 6px; }
+  .results:empty { display: none; }
+  .results :global(a) {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: 6px;
+  }
+  .results :global(a[aria-selected="true"]), .results :global(a:hover) { background: var(--docs-hover); }
+  .results :global(.hit-title) { font: 500 14px/20px var(--font-sans); color: var(--text-primary); }
+  .results :global(.hit-detail) {
+    font: 400 13px/20px var(--font-sans);
+    color: var(--docs-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .results :global(mark) {
+    background: color-mix(in srgb, var(--docs-accent) 18%, transparent);
+    color: var(--text-primary);
+    border-radius: 2px;
+  }
+  .note { padding: 14px 16px; font: 400 13px/20px var(--font-sans); color: var(--text-tertiary); }
+</style>

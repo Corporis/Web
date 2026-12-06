@@ -1,0 +1,72 @@
+---
+/** MDX `pre` (Figma 30:284): a header with the language or the file path
+ *  (```rust title="crates/…/embed.rs"), a Copy button, then the block.
+ *  Shiki's attributes pass through untouched. */
+const {
+  "data-language": language,
+  "data-title": title,
+  ...rest
+} = Astro.props as Record<string, unknown>;
+const label = typeof title === "string" && title ? title : typeof language === "string" ? language : "";
+---
+<figure class="code">
+  <figcaption class="head">
+    <span class="label">{label}</span>
+    <button type="button" class="copy" data-copy aria-label="Copy code">Copy</button>
+  </figcaption>
+  <pre {...rest} data-language={language}><slot /></pre>
+</figure>
+
+<script>
+  const RESET_MS = 1600;
+  document.addEventListener("click", async (event) => {
+    const button = (event.target as Element | null)?.closest<HTMLButtonElement>("[data-copy]");
+    const pre = button?.closest("figure")?.querySelector("pre");
+    if (!button || !pre) return;
+    try {
+      await navigator.clipboard.writeText(pre.innerText.replace(/\n$/, ""));
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Copy failed";
+    }
+    setTimeout(() => (button.textContent = "Copy"), RESET_MS);
+  });
+</script>
+
+<style>
+  .code {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--docs-line);
+    border-radius: 8px;
+    background: var(--docs-code);
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 9px 16px;
+    border-bottom: 1px solid var(--docs-line);
+    font: 500 12px/16px var(--font-sans);
+    color: var(--docs-faint);
+  }
+  .label { font-family: var(--font-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .copy {
+    flex: none;
+    font: 500 12px/16px var(--font-sans);
+    color: var(--docs-faint);
+    transition: color var(--dur-hover) ease;
+  }
+  .copy:hover { color: var(--text-primary); }
+  pre {
+    margin: 0;
+    padding: 14px 16px 16px;
+    overflow-x: auto;
+    background: transparent !important;
+    font: 400 13px/1.7 var(--font-code);
+    tab-size: 4;
+    font-variant-ligatures: none;
+  }
+  pre :global(code) { font: inherit; }
+</style>

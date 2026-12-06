@@ -1,0 +1,105 @@
+---
+/** 05 · SDK (Figma 29:313), developer register: the page's appearance, 60px grid, no light.
+ *  The crates and the code are the repo's (crates/, cordis-view/examples/embed.rs). */
+import CodeWindow from "@corporis/ui/components/CodeWindow.astro";
+import { family } from "@corporis/ui/family";
+
+// The SDK's crates. cordis-ui and cordis-ui-gpui are the app's chrome, not SDK.
+const crates = [
+  { name: "cordis-core", role: "Sessions, leases, files, errors" },
+  { name: "cordis-view", role: "The view a GPUI program places" },
+  { name: "cordis-ssh", role: "Transport, auth, host trust, channels" },
+  { name: "cordis-local", role: "A shell on this machine" },
+  { name: "cordis-tunnel", role: "Proxy CONNECT and WebSocket streams" },
+  { name: "cordis-terminal", role: "Bytes to screen state" },
+  { name: "cordis-files", role: "SFTP over any byte stream" },
+  { name: "cordis-render", role: "Terminal state to GPU draw" },
+];
+
+// Condensed from crates/cordis-view/examples/embed.rs.
+const embed = `use std::sync::Arc;
+
+use cordis_core::{Local, TerminalSession};
+use cordis_view::{ChildSurface, TerminalEvent, TerminalStyle, TerminalView};
+
+// A shell on this machine — SSH is the same session type.
+let session = Arc::new(runtime.block_on(Local::new().open())?);
+
+let surface = ChildSurface::attach(window)?;
+let terminal = cx.new(|cx| {
+    TerminalView::new(session, surface, TerminalStyle::default(), cx)
+});
+
+// The program owns its window, keys and clipboard;
+// the view reports what happened as TerminalEvent.`;
+
+// What a GPUI program adds. GPUI is Zed's, at the tag Cordis pins.
+const cargo = `[dependencies]
+cordis-core = { git = "${family.cordis.repo}" }
+cordis-view = { git = "${family.cordis.repo}" }
+
+# The view is a GPUI view: use the GPUI that Cordis pins.
+gpui = { git = "https://github.com/zed-industries/zed", tag = "v1.31.0" }
+# A session's pump runs on a Tokio runtime.
+tokio = { version = "1", features = ["rt-multi-thread"] }`;
+---
+<section id="sdk" class="register-dev sdk" aria-labelledby="sdk-title">
+  <div class="container split top">
+    <div class="words" data-reveal>
+      <p class="eyebrow t-eyebrow">FOR BUILDERS  /  SDK  ·  MIT</p>
+      <h2 id="sdk-title" class="title t-display-l">Two crates.<br />A working terminal.</h2>
+      <p class="lede t-body-m">Import a session and a view. Any GPUI program gets an SSH terminal.</p>
+      <dl class="crates">
+        {crates.map((c) => (
+          <div class="crate">
+            <dt>{c.name}</dt>
+            <dd>{c.role}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="built t-eyebrow">Built on russh · libghostty-vt · aws-lc-rs · wgpu</p>
+      <a class="more" href="/sdk/">SDK reference<span aria-hidden="true">→</span></a>
+    </div>
+    <div data-reveal style="--reveal-delay: 120ms">
+      <CodeWindow
+        tabs={[
+          { label: "examples/embed.rs", lang: "rust", code: embed },
+          { label: "Cargo.toml", lang: "toml", code: cargo },
+        ]}
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .sdk { padding-block: 120px; }
+  .top { align-items: start; }
+  .words { display: flex; flex-direction: column; gap: 20px; }
+  .eyebrow { color: var(--text-secondary); letter-spacing: 0.04em; white-space: pre; }
+  .title { font-size: 44px; line-height: 48px; color: var(--text-primary); }
+  .lede { color: var(--text-secondary); }
+  .crates { padding-top: 8px; font-size: 13px; line-height: 16px; }
+  .crate {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 0;
+    border-top: 1px solid var(--border-default);
+  }
+  dt { flex: none; width: 130px; font: 500 13px/16px var(--font-mono); color: var(--text-primary); }
+  dd { margin: 0; font: 400 13px/16px var(--font-sans); color: var(--text-secondary); }
+  .built { font-weight: 400; color: var(--text-tertiary); }
+  .more {
+    display: inline-flex;
+    gap: 8px;
+    align-self: flex-start;
+    font: 500 15px/18px var(--font-sans);
+    color: var(--text-primary);
+  }
+  .more span { transition: transform var(--dur-hover) ease; }
+  .more:hover span { transform: translateX(2px); }
+  @media (max-width: 640px) {
+    .sdk { padding-block: var(--chapter); }
+    .title { font-size: 34px; line-height: 38px; }
+  }
+</style>

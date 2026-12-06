@@ -1,0 +1,46 @@
+---
+title: Files
+lead: Files where a session's shell is running, over SFTP on the same lease.
+---
+
+## Start a file session
+
+```rust
+let files = session.connection().expect("a lease").files().await?;
+
+let home = files.home().await?;
+for entry in files.list(&home, &CancellationToken::new()).await? {
+    println!("{}", entry.name);
+}
+```
+
+A file session sits beside the shell: a listing never waits behind the terminal, and closing it closes nothing else.
+
+## How it reaches the files
+
+| Session | SFTP runs as |
+| --- | --- |
+| SSH | A subsystem channel on the session |
+| OpenSSH ControlMaster | `ssh -s` through the master |
+| This machine | The local `sftp-server` |
+
+The protocol lives in `cordis-files`, written once over any ordered byte stream (`Transport`). `russh-sftp` types never leave it.
+
+## Calls
+
+| Call | Does |
+| --- | --- |
+| `home()` / `resolve(path)` | The home directory / a path as the server sees it |
+| `list(dir, cancel)` | Entries sorted by name; links listed as links |
+| `stat(path)` / `lstat(path)` | Through a link / the link itself |
+| `download(path, dest, progress, cancel)` | Copy here; appears only once whole |
+| `upload(src, path, replace, progress, cancel)` | Copy there; never replaces a directory |
+| `write_back(src, path, size, modified, …)` | Replace only if unchanged since read |
+| `make_directory`, `rename`, `remove`, `remove_tree` | The usual, without following links out of a tree |
+| `is_local()` | Whether a path is also a local path |
+
+Transfers take a `CancellationToken`, check it between chunks, and undo what they started.
+
+## Untrusted by default
+
+Everything a server says is untrusted input. Names are data, never local paths, and a tree is removed without following a link out of it.

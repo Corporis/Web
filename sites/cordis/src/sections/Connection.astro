@@ -1,0 +1,184 @@
+---
+/** 02 · One connection (Figma 28:465, motion 33:399): the lease diagram. Lines
+ *  draw in (450ms each, 180ms apart), nodes follow, then packets run 1s. */
+import FeatureText from "../components/FeatureText.astro";
+
+const branches = [
+  { title: "Terminal", detail: "shell, or tmux attach-session" },
+  { title: "tmux commands", detail: "a second channel, no typing" },
+  { title: "Files", detail: "SFTP over the same lease" },
+  { title: "Ports", detail: "your loopback ports, forwarded" },
+];
+---
+<section class="chapter connection" aria-label="One connection">
+  <div class="container">
+    <FeatureText
+      align="center"
+      eyebrow="One connection"
+      dot="var(--ember-amber)"
+      lines={["One login", "carries everything."]}
+      lede="Terminal, tmux, files and ports share one lease — over SSH, ProxyJump or Cloudflare Tunnel."
+    />
+
+    <figure class="stage" data-reveal>
+      <figcaption class="sr-only">
+        gpu-box, reached over ssh, ProxyJump or a tunnel, gives one authenticated connection: the lease.
+        The terminal, tmux commands, files and ports all ride on it.
+      </figcaption>
+      <div class="diagram" aria-hidden="true">
+        <div class="node host" style="--d: 100ms">
+          <p class="t-label">gpu-box</p>
+          <p class="t-eyebrow">ssh · ProxyJump · tunnel</p>
+        </div>
+        <span class="line l1" style="--d: 400ms"><span class="packet" style="--p: 0"></span></span>
+        <div class="node lease" style="--d: 1040ms">
+          <p class="t-label">Lease</p>
+          <p class="t-eyebrow">one authenticated connection</p>
+        </div>
+        <span class="line l2" style="--d: 580ms"><span class="packet" style="--p: 1"></span></span>
+        <div class="branches">
+          <span class="trunk" style="--d: 760ms"></span>
+          {branches.map((b, i) => (
+            <div class="branch" style={`--i: ${i}`}>
+              <span class="line twig" style={`--d: ${940 + i * 180}ms`}><span class="packet" style={`--p: ${2 + i}`}></span></span>
+              <div class="node" style={`--d: ${1180 + i * 140}ms`}>
+                <p class="t-label">{b.title}</p>
+                <p class="t-eyebrow">{b.detail}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p class="note t-eyebrow">localhost: a second process instead of a second channel</p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .stage {
+    --glow: radial-gradient(closest-side, color-mix(in srgb, var(--ember) 12%, transparent), transparent);
+    --glow-inset: 60px 250px 40px;
+    --glow-blur: 50px;
+    position: relative;
+    isolation: isolate;
+    height: 420px;
+    margin-top: 20px;
+  }
+  .stage::before {
+    content: "";
+    position: absolute;
+    inset: var(--glow-inset);
+    z-index: -1;
+    background: var(--glow);
+    filter: blur(var(--glow-blur));
+  }
+
+  /* Desktop: the frame's own coordinates in a 1200 × 360 box. */
+  .diagram { position: absolute; inset: 30px 0; }
+  .node {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    background: rgb(255 255 255 / 0.04);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-window);
+    white-space: nowrap;
+  }
+  .node .t-label { color: var(--text-primary); }
+  .node .t-eyebrow { color: var(--text-tertiary); }
+  .host { left: 64px; top: 150px; width: 220px; }
+  .lease { left: 380px; top: 140px; width: 240px; border-color: var(--border-strong); }
+  .line {
+    position: absolute;
+    height: 1px;
+    background: var(--ember-line);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--ember) 60%, transparent);
+    transform-origin: 0 50%;
+  }
+  .l1 { left: 284px; top: 180px; width: 96px; }
+  .l2 { left: 620px; top: 180px; width: 80px; }
+  .branches { position: absolute; left: 700px; top: 52px; width: 400px; height: 280px; }
+  .trunk {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 262px;
+    background: var(--ember-line);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--ember) 60%, transparent);
+    transform-origin: 50% 0;
+  }
+  .branch { position: absolute; left: 0; top: calc(var(--i) * 70px); width: 400px; height: 70px; }
+  .twig { left: 0; top: 28px; width: 100px; }
+  .branch .node { left: 100px; top: 0; width: 300px; }
+  .note { position: absolute; left: 64px; top: 320px; color: var(--text-tertiary); }
+
+  .packet {
+    position: absolute;
+    left: -3px;
+    top: -2.5px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ember-packet);
+    box-shadow: 0 0 10px 2px var(--ember);
+    opacity: 0;
+  }
+
+  /* Draw-in, once, when the diagram comes into view. */
+  :global(html.motion) .stage:not(.is-in) .line { transform: scaleX(0); }
+  :global(html.motion) .stage:not(.is-in) .trunk { transform: scaleY(0); }
+  :global(html.motion) .stage:not(.is-in) .node { opacity: 0; transform: translateX(-12px); }
+  :global(html.motion) .stage:not(.is-in) .host { transform: none; }
+  :global(html.motion) .line,
+  :global(html.motion) .trunk {
+    transition: transform 450ms var(--ease-reveal) var(--d);
+  }
+  :global(html.motion) .node {
+    transition:
+      opacity 400ms var(--ease-reveal) var(--d),
+      transform 400ms var(--ease-reveal) var(--d);
+  }
+  :global(html.motion) .stage.is-in .packet {
+    animation: packet 4200ms infinite calc(2200ms + var(--p) * 120ms);
+  }
+  .l1 .packet { --run: 96px; }
+  .l2 .packet { --run: 80px; }
+  .twig .packet { --run: 100px; }
+  @keyframes packet {
+    0% { opacity: 0; transform: translateX(0); animation-timing-function: ease-in-out; }
+    2.4% { opacity: 1; }
+    21.4% { opacity: 1; }
+    23.8% { opacity: 0; transform: translateX(var(--run)); }
+    100% { opacity: 0; transform: translateX(var(--run)); }
+  }
+
+  /* Narrower screens: the same lease, drawn as a tree. */
+  @media (max-width: 1100px) {
+    .stage { height: auto; margin-top: 48px; }
+    .stage::before { inset: 10% 0; }
+    .diagram {
+      position: relative;
+      inset: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 420px;
+      margin-inline: auto;
+    }
+    .node, .branch, .branches, .note, .line, .trunk { position: relative; inset: auto; }
+    .host, .lease, .branch .node { width: auto; left: auto; top: auto; }
+    .l1, .l2 { width: 1px; height: 32px; margin-left: 32px; transform-origin: 50% 0; }
+    :global(html.motion) .stage:not(.is-in) :is(.l1, .l2) { transform: scaleY(0); }
+    .l1 .packet, .l2 .packet { display: none; }
+    .branches { display: flex; flex-direction: column; gap: 12px; width: auto; height: auto; padding: 16px 0 0 32px; }
+    .trunk { position: absolute; left: 32px; top: 0; height: calc(100% - 35px); }
+    .branch { display: flex; align-items: center; width: auto; height: auto; top: auto; }
+    .twig { flex: none; width: 24px; top: auto; }
+    .branch .node { flex: 1; min-width: 0; }
+    .twig .packet { --run: 24px; }
+    .note { margin-top: 24px; white-space: normal; }
+  }
+</style>

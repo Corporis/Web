@@ -1,0 +1,22 @@
+---
+title: cordis-files
+lead: Files where a session's shell is running, over SFTP on any duplex byte stream.
+---
+
+SFTP, because OpenSSH answers it on every host with a shell. The protocol comes from `russh-sftp` and runs over a `Transport` — an ordered duplex byte stream and nothing else. No SSH or process type enters, so one implementation serves a remote session, a ControlMaster and this machine.
+
+## Key types
+
+| Type | Is |
+| --- | --- |
+| `Transport` | `read`, `write`, `close` — all it needs |
+| `Files` | The file session: `start(transport)`, then `list`, `stat`, `rename`, `remove_tree`… |
+| `Entry`, `Kind` | A name, a path, a kind, a size, a time |
+| `Error` | What went wrong |
+| `join`, `name_of`, `parent_of` | Remote path helpers |
+
+## Untrusted input
+
+Names are data, never local paths, and may contain anything a file name can. A tree is removed without following a link out of it.
+
+Most programs reach this through a lease: see [Files](/sdk/files/).

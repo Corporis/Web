@@ -1,0 +1,30 @@
+---
+/** A note beside the prose (Figma 30:291 / 30:393): a bar and a tint in the
+ *  product's accent, which the Docs layout sets as --docs-accent. */
+interface Props { title: string; }
+const { title } = Astro.props;
+---
+<aside class="callout">
+  <span class="bar" aria-hidden="true"></span>
+  <div class="text">
+    <p class="title">{title}</p>
+    <div class="body"><slot /></div>
+  </div>
+</aside>
+
+<style>
+  .callout {
+    display: flex;
+    gap: 14px;
+    padding: 16px 18px;
+    border: 1px solid color-mix(in srgb, var(--docs-accent) 25%, transparent);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--docs-accent) 6%, transparent);
+  }
+  .bar { flex: none; width: 3px; border-radius: 2px; background: var(--docs-accent); }
+  .text { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 14px; }
+  .title { font: 600 14px/17px var(--font-sans); color: var(--text-primary); }
+  .body { font: 400 14px/1.65 var(--font-sans); color: var(--docs-body); }
+  .body :global(p) { margin: 0; }
+  .body :global(p + p) { margin-top: 8px; }
+</style>

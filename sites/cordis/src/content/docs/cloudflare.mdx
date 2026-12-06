@@ -1,0 +1,19 @@
+---
+title: Connect via Cloudflare
+lead: Reach a private SSH server through a Cloudflare Tunnel, with no open port.
+---
+
+## On the private server
+
+1. Create a Cloudflare Tunnel for the server and run the connector install command from the Cloudflare dashboard **on that server**. Wait until the connector is healthy.
+2. Add a published application route for a hostname in your zone, such as `ssh.example.com`. Choose **SSH** and point it at `localhost:22`, or wherever its SSH server listens.
+
+See Cloudflare's [tunnel setup](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/get-started/create-remote-tunnel/).
+
+## In Cordis
+
+1. Open **Host → Connect via Tunnel… → Add Tunnel Host…**.
+2. Enter the published hostname and the SSH username, choose the credentials, and save.
+3. Select the saved entry under **Connect via Tunnel…**.
+
+When Cloudflare Access guards the hostname, complete its sign-in when asked.

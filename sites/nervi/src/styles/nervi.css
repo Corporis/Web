@@ -1,0 +1,15 @@
+/* Nervi product light (Figma "Nervi — v2 Desktop 1440"): the homepage is lit
+   only by the six status hues. The frame's light colours. */
+:root {
+  /* The frame's lights are softer, bluer cousins of the status hues. */
+  --light-blue: #4c8dff;
+  --light-violet: #b57bff;
+  --light-amber: #ffb224;
+  --light-green: #3dd68c;
+  --light-sky: #8fa3ff;
+  --light-stream: #3e8bff;
+  --cordis-ember: var(--product-cordis);
+}
+
+/* Centred and split chapter copy: eyebrow, display, one-line subhead. */
+.lede { font: 400 17px/1.55 var(--font-sans); color: var(--text-secondary); }
