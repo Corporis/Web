@@ -6,7 +6,7 @@ import { useHead } from "@rspress/core/runtime";
 import type { ReactNode } from "react";
 import Nav, { type Link } from "../components/Nav";
 import Footer from "../components/Footer";
-import { family, type Product } from "../family";
+import { href, type Product } from "../family";
 import { useMotion } from "../scripts/motion";
 import type { Theme } from "../scripts/appearance";
 
@@ -38,7 +38,7 @@ export default function Base({ product, title, description, path, links = [], pr
       { name: "theme-color", content: theme === "dark" ? "#08090a" : "#fbfbfc" },
     ],
     // The favicon link comes from Rsbuild, which serves public/favicon.png.
-    link: [{ rel: "canonical", href: new URL(path, family[product].url).toString() }],
+    link: [{ rel: "canonical", href: href(product, path) }],
   });
   useMotion();
 

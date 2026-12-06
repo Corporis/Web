@@ -1,3 +1,4 @@
+import { withBase } from "@rspress/core/runtime";
 /** Hero (Figma 28:261): the promise, two actions and the Cordis window (the
  *  app's own snapshot, in the page's appearance), tilted 20° in ember light
  *  and flattening as the page scrolls. */
@@ -19,7 +20,7 @@ export default function Hero() {
       </div>
 
       <div className={`${s.copy} container`}>
-        <a className={`${s.eyebrow} t-label`} href="/sdk/">Cordis for macOS<span aria-hidden="true">·</span>Open SDK<span aria-hidden="true">→</span></a>
+        <a className={`${s.eyebrow} t-label`} href={withBase("/sdk/")}>Cordis for macOS<span aria-hidden="true">·</span>Open SDK<span aria-hidden="true">→</span></a>
         <Display as="h1" size="xl" align="center" lines={["Every host.", "One quiet window."]} className={s.headline} />
         <p className={`${s.subhead} t-body-l`}>{site.description}</p>
         <div className={s.actions}>

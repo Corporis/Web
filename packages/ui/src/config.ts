@@ -59,7 +59,10 @@ const rspackTweaks: RspackTool = (_config, { rspack, appendPlugins, isServer }) 
 };
 
 export function siteConfig({ product, dir, docsRoots, title, description }: SiteOptions): UserConfig {
+  const { pathname: base, origin: siteOrigin } = new URL(family[product].url);
+  const basePath = base.endsWith("/") ? base : `${base}/`;
   return {
+    base: basePath,
     root: path.join(dir, "src/content"),
     outDir: path.join(dir, "dist"),
     themeDir: path.join(dir, "theme"),
@@ -67,7 +70,7 @@ export function siteConfig({ product, dir, docsRoots, title, description }: Site
     title,
     description,
     lang: "en",
-    siteOrigin: family[product].url,
+    siteOrigin,
     themeConfig: { darkMode: false, fallbackHeadingTitle: false },
     // Typographic quotes and dashes in prose, as the docs were written.
     markdown: { shiki, remarkPlugins: [remarkSmartypants] },
@@ -82,7 +85,7 @@ export function siteConfig({ product, dir, docsRoots, title, description }: Site
       // The page's register before first paint, in dev and in the built
       // pages alike: docs light, the rest dark, unless the reader chose
       // otherwise (scripts/appearance.ts). First in <head>, before the CSS.
-      html: { tags: [{ tag: "script", children: appearanceScript(docsRoots), head: true, append: false }] },
+      html: { tags: [{ tag: "script", children: appearanceScript(docsRoots.map((root) => basePath + root.slice(1))), head: true, append: false }] },
       // Images ship as files, never inlined into every page's HTML.
       output: { dataUriLimit: { image: 0 } },
       server: { publicDir: { name: path.join(dir, "public") } },

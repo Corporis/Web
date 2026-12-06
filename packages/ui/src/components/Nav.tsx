@@ -23,12 +23,12 @@ export default function Nav({ product, links, primary }: Props) {
     <header className={cx(s.nav, scrolled && s.scrolled)} data-nav="">
       <div className={s.inner}>
         <nav className={s.family} aria-label="Products">
-          <ProductMark product={product} href="/" />
+          <ProductMark product={product} href={href(product)} />
           <span className={s.slash} aria-hidden="true">/</span>
           <ProductMark product={other} muted href={href(other)} />
         </nav>
         <nav className={s.links} aria-label="Sections">
-          {links.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
+          {links.map((l) => <a key={l.href} href={href(product, l.href)}>{l.label}</a>)}
         </nav>
         <div className={s.actions}>
           <Button kind="ghost" href={family[product].repo} external className={s.github}>GitHub</Button>

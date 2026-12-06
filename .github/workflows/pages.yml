@@ -1,0 +1,56 @@
+name: GitHub Pages
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+        env:
+          PUBLIC_NERVI_URL: https://corporis.github.io/Web/nervi/
+          PUBLIC_CORDIS_URL: https://corporis.github.io/Web/cordis/
+      - name: Assemble both sites
+        run: |
+          mkdir -p _site/nervi _site/cordis
+          cp -a sites/nervi/dist/. _site/nervi/
+          cp -a sites/cordis/dist/. _site/cordis/
+          cp pages/index.html _site/index.html
+          touch _site/.nojekyll
+          python3 pages/check.py _site
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/master'
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

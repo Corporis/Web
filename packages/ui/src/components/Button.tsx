@@ -1,6 +1,7 @@
 /** Shared action (Figma 02 · Button). Primary: one per view. Secondary: the
  *  alternate path. Ghost: nav and inline actions. `arrow` adds the → used by
  *  text links such as "Build from source →". */
+import { withBase } from "@rspress/core/runtime";
 import type { ReactNode } from "react";
 import { cx } from "../cx";
 import s from "./Button.module.css";
@@ -19,7 +20,7 @@ export default function Button({ href, kind = "primary", size = "m", arrow = fal
   return (
     <a
       className={cx(s.button, s[kind], size === "l" && s.l, className)}
-      href={href}
+      href={href.startsWith("/") && !href.startsWith("//") ? withBase(href) : href}
       {...(external ? { target: "_blank", rel: "noopener" } : {})}
     >
       {children}{arrow && <span className={s.arrow} aria-hidden="true">→</span>}

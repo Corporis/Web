@@ -1,3 +1,4 @@
+import { withBase } from "@rspress/core/runtime";
 /** 05 · Protocol (Figma 27:284), developer register: the page's appearance,
  *  60px grid, the three endpoints and a real snapshot POST. No glow, blur or tilt. */
 import CodeWindow from "@corporis/ui/components/CodeWindow";
@@ -28,7 +29,7 @@ export default function Protocol() {
               </div>
             ))}
           </dl>
-          <a className={s.more} href="/docs/ingest-api/">Protocol reference<span aria-hidden="true">{" "}→</span></a>
+          <a className={s.more} href={withBase("/docs/ingest-api/")}>Protocol reference<span aria-hidden="true">{" "}→</span></a>
         </div>
         <CodeWindow tabs={[{ label: "report.sh", code: Report }, { label: "snapshot.json", code: Snapshot }]} />
       </div>

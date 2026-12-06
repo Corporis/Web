@@ -22,4 +22,4 @@ export const sibling = (product: Product): Product =>
 
 /** An absolute link into a product's site, e.g. href("cordis", "/sdk/"). */
 export const href = (product: Product, path = "/"): string =>
-  new URL(path, family[product].url).toString();
+  new URL(path.replace(/^\/+/, ""), `${family[product].url.replace(/\/+$/, "")}/`).toString();

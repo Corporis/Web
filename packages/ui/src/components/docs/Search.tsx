@@ -2,6 +2,7 @@
  *  text comes from Rspress's own search index, loaded the first time the
  *  dialog opens and narrowed to this docs section (its root path). */
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { removeBase, withBase } from "@rspress/core/runtime";
 import { useFullTextSearch } from "@rspress/core/theme-original";
 import type { DocsConfig } from "./config";
 import s from "./Search.module.css";
@@ -34,8 +35,9 @@ function toHits(groups: Match[], root: string): Hit[] {
   for (const group of groups) {
     if (group.renderType !== "default") continue;
     for (const item of group.result as { type: string; title: string; header: string; link: string; statement?: string; highlightInfoList: { start: number; length: number }[] }[]) {
-      if (!item.link.startsWith(root) || seen.has(item.link)) continue;
-      seen.add(item.link);
+      const path = removeBase(item.link);
+      if (!path.startsWith(root) || seen.has(path)) continue;
+      seen.add(path);
       // A heading hit names the page, then the heading ("tmux > Attach");
       // a hit on the page title itself needs no second line.
       const header = item.header === item.title ? ""
@@ -43,7 +45,7 @@ function toHits(groups: Match[], root: string): Hit[] {
       const detail = item.type === "content" && item.statement
         ? highlight(item.statement, item.highlightInfoList)
         : header;
-      hits.push({ url: item.link, title: item.title, detail });
+      hits.push({ url: withBase(path), title: item.title, detail });
     }
   }
   return hits.slice(0, MAX_RESULTS);

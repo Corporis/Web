@@ -28,6 +28,12 @@ servers), so set both when building for production.
 Built with [Rspress](https://rspress.rs) 2 (Rspack): React components with CSS
 Modules, MDX docs, static HTML out, and Rspress's own full-text search.
 
+## GitHub Pages
+
+For the canonical `Corporis/Web` repository, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions** once. The **GitHub Pages** workflow builds both sites on PRs and publishes after a push to `master` (or a manual run on `master`).
+
+The deployment has a [project index](https://corporis.github.io/Web/), [Nervi](https://corporis.github.io/Web/nervi/), and [Cordis](https://corporis.github.io/Web/cordis/). The configured site URLs include their path prefixes, so navigation, docs, search and assets stay under the project rather than using the domain root. No custom domain is needed.
+
 ## Design
 
 Figma: *Nervi & Cordis — website v2* (`xeznl6Qow1q6bl2su0Y4Vp`). Tokens in

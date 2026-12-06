@@ -1,3 +1,4 @@
+import { withBase } from "@rspress/core/runtime";
 /** 05 · SDK (Figma 29:313), developer register: the page's appearance, 60px
  *  grid, no light. The crates and the code are the repo's (crates/,
  *  cordis-view/examples/embed.rs, condensed); the code is in ../code. */
@@ -36,7 +37,7 @@ export default function Sdk() {
             ))}
           </dl>
           <p className={`${s.built} t-eyebrow`}>Built on russh · libghostty-vt · aws-lc-rs · wgpu</p>
-          <a className={s.more} href="/sdk/">SDK reference<span aria-hidden="true">→</span></a>
+          <a className={s.more} href={withBase("/sdk/")}>SDK reference<span aria-hidden="true">→</span></a>
         </div>
         <div data-reveal="" style={{ "--reveal-delay": "120ms" } as CSSProperties}>
           <CodeWindow tabs={[{ label: "examples/embed.rs", code: Embed }, { label: "Cargo.toml", code: Cargo }]} />

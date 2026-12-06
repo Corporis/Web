@@ -10,7 +10,7 @@ import Toc, { type Heading } from "../components/docs/Toc";
 import Pager from "../components/docs/Pager";
 import { locate, type DocsConfig } from "../components/docs/config";
 import { cx } from "../cx";
-import { family } from "../family";
+import { family, href } from "../family";
 import s from "./Docs.module.css";
 
 interface Props {
@@ -50,13 +50,13 @@ export default function Docs({ config, path, title, lead, headings = [], childre
     <Base product={config.product} title={`${title} — ${name} ${config.label}`} description={lead} path={path} chrome={false} theme="light">
       <div className={s.docs} data-product={config.product} data-menu-open={menuOpen ? "" : undefined}>
         <header className={s.bar}>
-          <a className={s.brand} href={config.root} aria-label={`${name} ${config.label}`}>
+          <a className={s.brand} href={href(config.product, config.root)} aria-label={`${name} ${config.label}`}>
             <ProductMark product={config.product} size={22} className={s.mark} />
             <span className={s.label}>{config.label}</span>
           </a>
           <div className={s.search}><Search config={config} /></div>
           <nav className={s.links} aria-label="Site">
-            <a href="/">Home</a>
+            <a href={href(config.product)}>Home</a>
             <a href={config.changelog}>Changelog</a>
             <a href={family[config.product].repo}>GitHub</a>
           </nav>
@@ -84,7 +84,7 @@ export default function Docs({ config, path, title, lead, headings = [], childre
                     {section.items.map((item) => (
                       <li key={item.href}>
                         <a
-                          href={item.href}
+                          href={href(config.product, item.href)}
                           className={cx(s.item, item.mono && s.mono)}
                           aria-current={item === place.item ? "page" : undefined}
                         >{item.label}</a>
@@ -99,7 +99,7 @@ export default function Docs({ config, path, title, lead, headings = [], childre
           <main className={s.article}>
             <article>
               <p className={s.crumbs}>
-                <a href={config.root}>{config.label}</a>
+                <a href={href(config.product, config.root)}>{config.label}</a>
                 {place.section && <><span aria-hidden="true">/</span><span>{place.section.title}</span></>}
               </p>
               <h1 className={s.title}>{title}</h1>
