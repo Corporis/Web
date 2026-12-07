@@ -1,24 +1,19 @@
-/** 03 · Surfaces (Figma 25:339): one stream, four surfaces; the switcher swaps
- *  the picture. tmux and VS Code are the apps' own snapshots; Cordis has no
- *  snapshot with the Nervi plugin open yet, so its tab shows the Cordis
- *  workspace snapshot the plugin runs in. */
+/** Actual captures of the macOS, tmux and VS Code surfaces. */
 import { useRef, useState, type KeyboardEvent } from "react";
 import AppShot from "@corporis/ui/components/AppShot";
-import CordisWorkspace from "@corporis/ui/components/CordisWorkspace";
+import NerviPanel from "@corporis/ui/components/NerviPanel";
 import { nextTab } from "@corporis/ui/scripts/tabs";
 import SectionHead from "../components/SectionHead";
 import Captions from "../components/Captions";
 import Light from "../components/Light";
-import Desktop from "../components/Desktop";
 import tmuxCapture from "../assets/app/tmux-dark.png";
 import vscodeCapture from "../assets/app/vscode-dark.png";
 import s from "./Surfaces.module.css";
 
 const surfaces = [
-  { id: "menu-bar", label: "Menu bar", text: "A ribbon of colour, a panel on click." },
+  { id: "menu-bar", label: "Menu bar", text: "The macOS menu-bar app’s status panel." },
   { id: "tmux", label: "tmux", text: "A status-line segment and a picker." },
   { id: "vscode", label: "VS Code", text: "Activity Bar view and a status item." },
-  { id: "cordis", label: "Cordis", text: "A plugin beside your SSH sessions." },
 ];
 const INITIAL = 1; // tmux, as in the design
 const SIZES = "(max-width: 944px) calc(100vw - 2 * var(--margin)), 864px";
@@ -26,7 +21,7 @@ const SIZES = "(max-width: 944px) calc(100vw - 2 * var(--margin)), 864px";
 function Picture({ id }: { id: string }) {
   switch (id) {
     case "menu-bar":
-      return <div className={s.fill}><Desktop height={755} bare /></div>;
+      return <div className={s.capture}><NerviPanel /></div>;
     case "tmux":
       return (
         <img
@@ -51,7 +46,7 @@ function Picture({ id }: { id: string }) {
         />
       );
     default:
-      return <CordisWorkspace className={s.shot} sizes={SIZES} />;
+      return null;
   }
 }
 

@@ -9,7 +9,6 @@
   padding-bottom: 160px;
   text-align: center;
 }
-.ribbon { --ribbon-u: 1.7px; margin-bottom: 8px; }
 .headline { font-size: 64px; line-height: 1.05; letter-spacing: -0.035em; }
 .actions { display: flex; gap: 12px; }
 .clone {

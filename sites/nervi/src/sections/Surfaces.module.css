@@ -45,7 +45,8 @@
 /* A window snapshot keeps its own aspect at the frame's height, from the
    left, so the window buttons stay in view. */
 .shot { height: 100%; }
-.fill { height: 100%; }
+.capture { display: grid; place-items: center; height: 100%; padding: 18px; }
+.capture > div { width: min(620px, 100%); }
 .fade {
   position: absolute;
   left: 0;

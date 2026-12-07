@@ -1,8 +1,8 @@
-/** Hero (Figma 23:508): the promise, two actions and a macOS example,
+/** Hero (Figma 23:508): the promise, two actions and a real Nervi capture,
  *  tilted 20° and flattening over the first 600px of scroll. */
 import Display from "@corporis/ui/components/Display";
 import Button from "@corporis/ui/components/Button";
-import Desktop from "../components/Desktop";
+import NerviPanel from "@corporis/ui/components/NerviPanel";
 import Light from "../components/Light";
 import s from "./Hero.module.css";
 
@@ -29,10 +29,9 @@ export default function Hero() {
 
       <div className={`${s.stage} container`}>
         <div className={s.tilt} data-tilt="">
-          <Desktop intro className={s.desktop} />
+          <NerviPanel className={s.capture} />
         </div>
       </div>
-      <span className={s.fade} data-tilt="" aria-hidden="true" />
     </section>
   );
 }

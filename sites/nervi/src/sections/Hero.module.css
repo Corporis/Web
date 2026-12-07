@@ -4,8 +4,7 @@
 .hero {
   position: relative;
   isolation: isolate;
-  /* The frame ends 45pt above the Mac's bottom edge (Figma 23:508 clips it);
-     the top stays open for the light behind the nav. */
+  /* Keep the light behind the nav without cutting off the captured panel. */
   clip-path: inset(-600px 0 0 0);
   display: flow-root;
   padding-top: 104px;
@@ -46,32 +45,12 @@
   margin-top: 84px;
   perspective: 2200px;
 }
-.tilt { transform-origin: 50% 100%; margin-bottom: -3.75%; }
+.tilt { display: flex; justify-content: center; transform-origin: 50% 100%; }
+.tilt .capture { width: min(660px, 100%); }
 :global(html.motion) .tilt {
   transform: translateY(var(--intro-y)) rotateX(calc(var(--tilt, 20deg) + var(--intro-tilt)));
   will-change: transform;
 }
-.fade {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 280px;
-  background: linear-gradient(180deg, rgb(8 9 10 / 0), var(--bg-canvas));
-  pointer-events: none;
-}
-/* What stays of the fade once the Mac is flat: its clipped bottom edge. */
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 96px;
-  background: linear-gradient(180deg, rgb(8 9 10 / 0), var(--bg-canvas));
-  pointer-events: none;
-}
-/* The fade lifts as the product flattens (Figma 32:207, scroll). */
-:global(html.motion) .fade { opacity: calc(sin(var(--tilt, 20deg)) / sin(20deg)); }
-
 /* Entrance (Figma 32:207). */
 @keyframes rise { from { opacity: 0; transform: translateY(var(--rise, 16px)); } }
 @keyframes fade-in { from { opacity: 0; } }
@@ -93,13 +72,10 @@
   .sub { font-size: 18px; }
   .stage { margin-top: 64px; }
 }
-/* Narrow screens show the right of the Mac: the ribbon and its panel. */
+/* Narrow screens keep the complete captured panel in view. */
 @media (max-width: 640px) {
   .hero { padding-top: 72px; }
   .sub { font-size: 17px; }
   .actions { margin-top: 28px; }
   .stage { margin-top: 48px; }
-  .tilt { margin-bottom: -7%; }
-  .tilt .desktop { width: 187.5%; margin-left: -84.4%; }
-  .fade { height: 200px; }
 }
