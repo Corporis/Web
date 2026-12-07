@@ -1,6 +1,6 @@
 ---
 title: Overview
-lead: Components an application imports to embed a working SSH terminal.
+lead: Give your agent or its host application a working native SSH terminal.
 ---
 
 The ecosystem has terminal applications and terminal engine crates. Cordis is the layer between them: an embeddable, styleable SSH terminal with a stable API.
@@ -11,6 +11,14 @@ The ecosystem has terminal applications and terminal engine crates. Cordis is th
 - **`cordis-view`** — `TerminalView`, which a GPUI program places in its own layout.
 
 Everything under them is an implementation detail a consumer never names.
+
+## Start with an agent integration
+
+Use `cordis-core` to open a local or SSH session, send terminal input, and
+observe screen changes and session errors. Add `cordis-view` when a person
+needs to see or take over the same terminal in a GPUI app. The host chooses
+the credentials, trust policy, and when the agent may send input.
+See the [working embed example](/sdk/embed/).
 
 ## Composed, not rewritten
 

@@ -1,7 +1,7 @@
 /** Reaches (Figma 28:395): what Cordis connects through, set as a quiet row. */
 import s from "./Reaches.module.css";
 
-const reaches = ["~/.ssh/config", "ProxyJump", "Cloudflare Tunnel", "tmux", "SFTP", "localhost"];
+const reaches = ["SSH", "ProxyJump", "Cloudflare Tunnel", "tmux", "SFTP", "localhost"];
 
 export default function Reaches() {
   return (

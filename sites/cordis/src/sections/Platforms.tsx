@@ -4,16 +4,16 @@ import FeatureText from "../components/FeatureText";
 import s from "./Platforms.module.css";
 
 const platforms: { name: string; status: Status; state: string; note: string }[] = [
-  { name: "macOS", status: "success", state: "Ships", note: "Everything above." },
-  { name: "Windows", status: "attention", state: "In progress", note: "Chrome runs. Terminal next." },
-  { name: "Everything else", status: "idle", state: "Not decided", note: "No dates." },
+  { name: "macOS", status: "success", state: "Supported", note: "Native desktop app with iCloud host sync." },
+  { name: "Windows", status: "success", state: "Supported", note: "Native desktop terminal and remote workspace." },
+  { name: "iOS", status: "success", state: "Supported", note: "Connect from iPhone and sync your hosts through iCloud." },
 ];
 
 export default function Platforms() {
   return (
     <section className={`chapter ${s.platforms}`} aria-label="Platforms">
       <div className={`container split ${s.top}`}>
-        <FeatureText eyebrow="Platforms" dot="var(--status-success)" lines={["Mac today.", "Windows next."]} />
+        <FeatureText eyebrow="Platforms" dot="var(--status-success)" lines={["At your desk.", "On your phone."]} />
         <dl data-reveal="">
           {platforms.map((p) => (
             <div key={p.name} className={s.row}>

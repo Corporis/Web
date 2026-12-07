@@ -20,12 +20,12 @@ export default function Hero() {
       </div>
 
       <div className={`${s.copy} container`}>
-        <a className={`${s.eyebrow} t-label`} href={withBase("/sdk/")}>Cordis for macOS<span aria-hidden="true">·</span>Open SDK<span aria-hidden="true">→</span></a>
-        <Display as="h1" size="xl" align="center" lines={["Every host.", "One quiet window."]} className={s.headline} />
+        <a className={`${s.eyebrow} t-label`} href={withBase("/sdk/")}>macOS · Windows · iOS<span aria-hidden="true">·</span>Agent SDK<span aria-hidden="true">→</span></a>
+        <Display as="h1" size="xl" align="center" lines={["The heartbeat of", "your remote work."]} className={s.headline} />
         <p className={`${s.subhead} t-body-l`}>{site.description}</p>
         <div className={s.actions}>
           <Button size="l" href={site.primary.href}>{site.primary.label}</Button>
-          <Button size="l" kind="ghost" href="/sdk/" arrow>Embed the SDK</Button>
+          <Button size="l" kind="ghost" href="/sdk/" arrow>Explore the Agent SDK</Button>
         </div>
       </div>
 

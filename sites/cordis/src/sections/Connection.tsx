@@ -8,7 +8,7 @@ import s from "./Connection.module.css";
 const branches = [
   { title: "Terminal", detail: "shell, or tmux attach-session" },
   { title: "tmux commands", detail: "a second channel, no typing" },
-  { title: "Files", detail: "SFTP over the same lease" },
+  { title: "Files plugin", detail: "Browse and transfer over SFTP" },
   { title: "Ports", detail: "your loopback ports, forwarded" },
 ];
 
@@ -37,10 +37,10 @@ export default function Connection() {
       <div className="container">
         <FeatureText
           align="center"
-          eyebrow="One connection"
+          eyebrow="At the centre"
           dot="var(--ember-amber)"
-          lines={["One login", "carries everything."]}
-          lede="Terminal, tmux, files and ports share one lease — over SSH, ProxyJump or Cloudflare Tunnel."
+          lines={["One connection", "at the centre."]}
+          lede="Your shell, tmux sessions, files and ports share one authenticated connection. Sign in once, then open the tools you need."
         />
 
         <figure className={s.stage} data-reveal="">

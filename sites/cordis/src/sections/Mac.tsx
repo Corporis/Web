@@ -5,9 +5,9 @@ import s from "./Mac.module.css";
 
 const rows = [
   [
-    { title: "Host library in iCloud", detail: "Hosts and keys on every Mac you own." },
+    { title: "Host library in iCloud", detail: "Your saved hosts sync between your Mac and iPhone." },
     { title: "Keys in the Secure Enclave", detail: "Never leaves the Mac. Touch ID signs." },
-    { title: "~/.ssh/config, read only", detail: "Read, never written." },
+    { title: "Pick up on iPhone", detail: "Open a saved host when you’re away from your desk." },
     { title: "Hosts in Finder", detail: "Every host in Finder’s sidebar." },
   ],
   [

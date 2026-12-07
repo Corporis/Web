@@ -22,9 +22,9 @@ export default function Files() {
         <FeatureText
           eyebrow="Files"
           dot="var(--files-blue)"
-          lines={["Files where", "the shell is."]}
-          lede="⌘-click a printed path. It opens in your editor; saves go back."
-          claims={["Transfers land whole or not at all.", "Nothing is overwritten unasked.", "Paste an image; its path is typed."]}
+          lines={["Your files,", "beside the shell."]}
+          lede="Open the Files plugin to browse, preview and transfer files on the same host as your terminal."
+          claims={["Browse the terminal’s working directory.", "Open a printed path in your editor.", "Upload and download over the existing connection."]}
         />
       </div>
     </section>

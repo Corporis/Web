@@ -19,12 +19,12 @@ export default function Home() {
       <main>
         <Hero />
         <Reaches />
+        <Platforms />
         <Tmux />
         <Connection />
         <Files />
         <Mac />
         <Sdk />
-        <Platforms />
         <Family />
         <Get />
       </main>

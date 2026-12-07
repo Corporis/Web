@@ -25,9 +25,9 @@ export default function Sdk() {
     <section id="sdk" className={`register-dev ${s.sdk}`} aria-labelledby="sdk-title">
       <div className={`container split ${s.top}`}>
         <div className={s.words} data-reveal="">
-          <p className={`${s.eyebrow} t-eyebrow`}>FOR BUILDERS  /  SDK  ·  MIT</p>
-          <h2 id="sdk-title" className={`${s.title} t-display-l`}>Two crates.<br />A working terminal.</h2>
-          <p className={`${s.lede} t-body-m`}>Import a session and a view. Any GPUI program gets an SSH terminal.</p>
+          <p className={`${s.eyebrow} t-eyebrow`}>AGENT-FRIENDLY SDK</p>
+          <h2 id="sdk-title" className={`${s.title} t-display-l`}>Give your agent<br />a real terminal.</h2>
+          <p className={`${s.lede} t-body-m`}>Embed a working SSH terminal in an agent or its host app. Use cordis-core for sessions, files and errors, and add cordis-view for a native GPUI terminal. Open source under MIT.</p>
           <dl className={s.crates}>
             {crates.map((c) => (
               <div key={c.name} className={s.crate}>
@@ -37,7 +37,7 @@ export default function Sdk() {
             ))}
           </dl>
           <p className={`${s.built} t-eyebrow`}>Built on russh · libghostty-vt · aws-lc-rs · wgpu</p>
-          <a className={s.more} href={withBase("/sdk/")}>SDK reference<span aria-hidden="true">→</span></a>
+          <a className={s.more} href={withBase("/sdk/")}>Agent SDK reference<span aria-hidden="true">→</span></a>
         </div>
         <div data-reveal="" style={{ "--reveal-delay": "120ms" } as CSSProperties}>
           <CodeWindow tabs={[{ label: "examples/embed.rs", code: Embed }, { label: "Cargo.toml", code: Cargo }]} />

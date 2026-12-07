@@ -14,16 +14,16 @@ Cordis is the app built on the Cordis SDK, and its first consumer. It is for peo
 
 ## Where it runs
 
-macOS today, written once in Rust with GPUI. Windows is next; other platforms are not decided. It is free.
+Cordis supports macOS, Windows and iOS. The native app is written in Rust with GPUI.
 
 ## How it is organised
 
 Host → terminal tab → original shell or tmux session → window → pane.
 
-- **Hosts** — one library. On a Mac it syncs through iCloud, and `~/.ssh/config` is offered for import but never written.
+- **Hosts** — one library. In iCloud-enabled builds, saved hosts sync between Mac and iPhone signed into the same Apple Account.
 - **`localhost`** is an ordinary host and opens at launch.
 - **Connection states** — Connecting, Needs authentication, Connected, Disconnected, Ended. After a disconnect the last screen stays as a read-only snapshot.
 
 ## Security
 
-Host verification is strict; `~/.ssh/known_hosts` is only read. Keys, passwords and generic keyboard-interactive are supported. Passwords and private keys sync with the host library, encrypted, and are never logged.
+Cordis verifies the host before connecting. Keys, passwords and generic keyboard-interactive are supported. Passwords and private keys sync with the host library, encrypted, and are never logged.
