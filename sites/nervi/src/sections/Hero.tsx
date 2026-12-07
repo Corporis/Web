@@ -2,7 +2,7 @@
  *  tilted 20° and flattening over the first 600px of scroll. */
 import Display from "@corporis/ui/components/Display";
 import Button from "@corporis/ui/components/Button";
-import NerviPanel from "@corporis/ui/components/NerviPanel";
+import NativeCapture from "../components/NativeCapture";
 import Light from "../components/Light";
 import s from "./Hero.module.css";
 
@@ -29,7 +29,7 @@ export default function Hero() {
 
       <div className={`${s.stage} container`}>
         <div className={s.tilt} data-tilt="">
-          <NerviPanel className={s.capture} />
+          <NativeCapture className={s.capture} />
         </div>
       </div>
     </section>

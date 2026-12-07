@@ -34,6 +34,15 @@ For the canonical `Corporis/Web` repository, set **Settings → Pages → Build 
 
 The deployment has a [project index](https://corporis.github.io/Web/), [Nervi](https://corporis.github.io/Web/nervi/), and [Cordis](https://corporis.github.io/Web/cordis/). The configured site URLs include their path prefixes, so navigation, docs, search and assets stay under the project rather than using the domain root. No custom domain is needed.
 
+## Refreshing product screenshots
+
+Run the app's own snapshot command on a Mac when the product UI changes. No app build or screenshot generation runs in the Pages workflow.
+
+- **Nervi:** `./scripts/nervi.sh --snapshot <dir>`. Copy each `panel-paired-{1,4,6}-dark.png` together with its matching `ribbon-{1,4,6}.png` into `sites/nervi/src/assets/app/`. The standalone panel captures used in Status live in `packages/ui/src/assets/app/nervi/`.
+- **Cordis:** `./scripts/cordis.sh --snapshot <dir>`. Copy `files-panel-light.png` into `sites/cordis/src/assets/app/`. It shows the built-in Files plugin, not the terminal's file-link hint.
+
+Review the new PNGs before checking them in. Use sample data, never a personal workspace.
+
 ## Design
 
 Figma: *Nervi & Cordis — website v2* (`xeznl6Qow1q6bl2su0Y4Vp`). Tokens in

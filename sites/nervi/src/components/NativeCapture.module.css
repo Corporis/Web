@@ -1,0 +1,39 @@
+.capture { margin: 0; min-width: 0; }
+.frames { display: grid; }
+.frame { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.inactive { visibility: hidden; }
+.ribbon {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: 26px;
+  object-fit: contain;
+  align-self: flex-end;
+}
+.panel {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: var(--shadow-float);
+}
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding-top: 12px;
+  font: 500 13px/1.4 var(--font-sans);
+  color: var(--text-secondary);
+}
+.caption button {
+  appearance: none;
+  padding: 3px 7px;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}

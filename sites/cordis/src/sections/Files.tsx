@@ -1,11 +1,9 @@
-/** 03 · Files (Figma 28:500): a ⌘-clicked path opens in your editor. The
- *  picture is the app's snapshot: a printed path under the pointer, with the
- *  terminal's "Open Link (⌘-click)" hint. */
+/** The native Cordis workspace, with the Files plugin open. */
 import AppShot from "@corporis/ui/components/AppShot";
 import { CORDIS_LIGHTS } from "@corporis/ui/components/CordisWorkspace";
 import FeatureText from "../components/FeatureText";
 import Glass from "../components/Glass";
-import files from "../assets/app/files-dark.png";
+import files from "../assets/app/files-panel-light.png";
 
 export default function Files() {
   return (
@@ -13,8 +11,8 @@ export default function Files() {
       <div className="container split picture-first">
         <Glass light="var(--files-blue)">
           <AppShot
-            shot={{ src: files, width: 1800, height: 1120 }}
-            alt="Cordis on gpu-box: rg lists four files, and the pointer over src/polymer_md/forcefield/potential.py shows Open Link (⌘-click)."
+            shot={{ src: files, width: 2560, height: 1120 }}
+            alt="Cordis on gpu-box: the Files plugin is open beside the terminal and lists folders and files in its working directory."
             lights={CORDIS_LIGHTS}
             sizes="(max-width: 1100px) calc(100vw - 2 * var(--margin)), 700px"
           />
