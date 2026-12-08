@@ -25,9 +25,6 @@ git clone https://github.com/Corporis/Nervi && cd Nervi
 
 # optional: demo jobs (hub must already be running)
 ./scripts/nervi.sh --demo
-
-# optional: ingest contract smoke check (needs the hub)
-./scripts/nervi.sh --verify-loop
 ```
 
 On macOS a continuous ribbon appears in the menu bar — no Dock icon. `--run` quits a running copy first.
@@ -38,6 +35,10 @@ Without the Mac app, start the hub yourself and add a surface:
 ./scripts/nervi.sh --build --tmux --tmux-reload   # nervi-hub + tmux sidebar
 nervi-hub ensure                                  # reuse or start the local hub
 ```
+
+For setup details, see the [tmux sidebar](https://github.com/Corporis/Nervi/tree/master/surfaces/tmux) and [VS Code extension](https://github.com/Corporis/Nervi/tree/master/vsc-ext).
+
+To verify the API as a contributor, run `cargo test -p nervi-hub --test contract_http` from the Nervi checkout. It starts an isolated test hub and leaves your running hub alone.
 
 ## Cordis plugin
 
