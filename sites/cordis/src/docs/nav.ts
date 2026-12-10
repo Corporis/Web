@@ -38,6 +38,13 @@ export const docs: DocsConfig = {
         { label: "Tab indicators", href: "/docs/tab-indicators/" },
       ],
     },
+    {
+      title: "Reference",
+      items: [
+        { label: "Privacy", href: "/docs/privacy/" },
+        { label: "Support", href: "/docs/support/" },
+      ],
+    },
   ],
 };
 
