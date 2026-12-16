@@ -1,0 +1,19 @@
+# The commit gate, run by prek. Install it once per clone: `prek install`.
+# CI runs this same file (`prek run --all-files`), so a commit and CI check
+# the same things; CI then builds the pages.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-toml
+  - repo: local
+    hooks:
+      - id: check
+        name: pnpm check (tsc, both sites)
+        entry: pnpm check
+        language: system
+        pass_filenames: false
+        always_run: true
+        require_serial: true

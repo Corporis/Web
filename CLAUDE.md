@@ -45,5 +45,6 @@ pnpm dev                                   # both sites (:4321 Nervi, :4322 Cord
 pnpm dev:nervi | pnpm dev:cordis           # one site
 pnpm build                                 # tsc --noEmit + rspress build, both → sites/*/dist
 pnpm check                                 # tsc --noEmit, both
+prek install                               # the commit gate, once per clone: pnpm check and file checks; CI runs it too
 pnpm --filter @corporis/nervi-site build   # one site
 ```

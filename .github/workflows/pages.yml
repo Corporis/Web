@@ -24,6 +24,7 @@ jobs:
           node-version: '24'
       - uses: pnpm/action-setup@v4
       - run: pnpm install --frozen-lockfile
+      - uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
       - run: pnpm build
         env:
           PUBLIC_NERVI_URL: https://corporis.github.io/Web/nervi/
