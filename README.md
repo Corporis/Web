@@ -39,7 +39,11 @@ The deployment has a [project index](https://corporis.github.io/Web/), [Nervi](h
 Run the app's own snapshot command on a Mac when the product UI changes. No app build or screenshot generation runs in the Pages workflow.
 
 - **Nervi:** `./scripts/nervi.sh --snapshot <dir>`. Copy each `panel-paired-{1,4,6}-dark.png` together with its matching `ribbon-{1,4,6}.png` into `sites/nervi/src/assets/app/`. The standalone panel captures used in Status live in `packages/ui/src/assets/app/nervi/`.
-- **Cordis:** `./scripts/cordis.sh --snapshot <dir>`. Copy `files-panel-light.png` into `sites/cordis/src/assets/app/`. It shows the built-in Files plugin, not the terminal's file-link hint.
+- **Nervi in VS Code:** `./scripts/nervi.sh --snapshot-vscode <dir>` opens a real, portable VS Code with the extension installed and captures its window. Copy `vscode-dark.png` into `sites/nervi/src/assets/app/`.
+- **Nervi in tmux:** `./scripts/nervi.sh --snapshot-tmux <dir>` records a real tmux window (`tmux-window.ansi`, 104×30). Cordis draws it: `./scripts/cordis.sh --snapshot <dir> --ansi tmux-window.ansi --ansi-size 104x30`, then copy `ansi.png` to `sites/nervi/src/assets/app/tmux-dark.png`.
+- **Cordis:** `./scripts/cordis.sh --snapshot <dir>`. Copy `workspace-hero-{dark,light}.png` into `packages/ui/src/assets/app/cordis/`, and `tmux-menu-dark.png` and `files-panel-light.png` into `sites/cordis/src/assets/app/`. The last shows the built-in Files plugin, not the terminal's file-link hint.
+
+A capture checked in here matches what the command draws from the app's `master`: compare a fresh one with `magick compare -metric AE`. Only text antialiasing, and the clock in the expanded panel, differ between machines.
 
 Review the new PNGs before checking them in. Use sample data, never a personal workspace.
 
